@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://securetraces.lovable.app/sitemap.xml

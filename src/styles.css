@@ -1,0 +1,286 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Inter", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-bright: var(--bright);
+  --color-faint: var(--faint);
+  --color-hairline: var(--hairline);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(0.9900 0.0020 264.35);
+  --foreground: oklch(0.1700 0.0208 264.35);
+  --surface: oklch(0.9700 0.0050 264.35);
+  --elevated: oklch(1.0000 0 0);
+
+  --card: oklch(1.0000 0 0);
+  --card-foreground: oklch(0.1700 0.0208 264.35);
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.1700 0.0208 264.35);
+
+  --primary: oklch(0.5800 0.1680 247.68);
+  --primary-foreground: oklch(1.0000 0 0);
+  --bright: oklch(0.6400 0.1304 239.02);
+
+  --secondary: oklch(0.9500 0.0100 264.35);
+  --secondary-foreground: oklch(0.1700 0.0208 264.35);
+
+  --muted: oklch(0.9600 0.0060 264.35);
+  --muted-foreground: oklch(0.4500 0.0300 264.15);
+
+  --accent: oklch(0.6000 0.2210 32.40);
+  --accent-foreground: oklch(1.0000 0 0);
+
+  --destructive: oklch(0.6000 0.2210 32.40);
+  --destructive-foreground: oklch(1.0000 0 0);
+
+  --border: oklch(0.1700 0.0208 264.35 / 0.12);
+  --input: oklch(0.1700 0.0208 264.35 / 0.18);
+  --ring: oklch(0.5800 0.1680 247.68 / 0.35);
+
+  --faint: oklch(0.4500 0.0300 264.15);
+  --hairline: oklch(0.1700 0.0208 264.35 / 0.10);
+}
+
+.dark {
+  --background: oklch(0.1500 0.0180 264.35);
+  --foreground: oklch(0.9700 0.0050 264.35);
+  --surface: oklch(0.1900 0.0200 264.35);
+  --elevated: oklch(0.2300 0.0220 264.35);
+
+  --card: oklch(0.2000 0.0200 264.35);
+  --card-foreground: oklch(0.9700 0.0050 264.35);
+  --popover: oklch(0.2000 0.0200 264.35);
+  --popover-foreground: oklch(0.9700 0.0050 264.35);
+
+  --primary: oklch(0.7000 0.1500 247.68);
+  --primary-foreground: oklch(0.1200 0.0180 264.35);
+  --bright: oklch(0.7600 0.1200 239.02);
+
+  --secondary: oklch(0.2500 0.0220 264.35);
+  --secondary-foreground: oklch(0.9700 0.0050 264.35);
+
+  --muted: oklch(0.2400 0.0210 264.35);
+  --muted-foreground: oklch(0.7200 0.0250 264.15);
+
+  --accent: oklch(0.6800 0.2000 32.40);
+  --accent-foreground: oklch(1.0000 0 0);
+
+  --destructive: oklch(0.6800 0.2000 32.40);
+  --destructive-foreground: oklch(1.0000 0 0);
+
+  --border: oklch(0.9700 0.0050 264.35 / 0.14);
+  --input: oklch(0.9700 0.0050 264.35 / 0.20);
+  --ring: oklch(0.7000 0.1500 247.68 / 0.45);
+
+  --faint: oklch(0.7200 0.0250 264.15);
+  --hairline: oklch(0.9700 0.0050 264.35 / 0.12);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-foreground);
+  }
+}
+
+@utility section-marker {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+
+@utility hairline {
+  border-color: var(--color-hairline);
+}
+
+@utility glow-border {
+  border-color: oklch(0.5800 0.1680 247.68 / 0.35);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+/* ---------- Scroll Reveal ---------- */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.reveal { opacity: 0; will-change: transform, opacity; }
+.reveal.in-view {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal-fade { opacity: 0; }
+.reveal-fade.in-view { animation: reveal-fade 1s ease-out both; }
+.reveal-scale { opacity: 0; }
+.reveal-scale.in-view { animation: reveal-scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Staggered children */
+.reveal.in-view > * { animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.15s; }
+.stagger > *:nth-child(3) { animation-delay: 0.25s; }
+.stagger > *:nth-child(4) { animation-delay: 0.35s; }
+.stagger > *:nth-child(5) { animation-delay: 0.45s; }
+.stagger > *:nth-child(6) { animation-delay: 0.55s; }
+.stagger > *:nth-child(7) { animation-delay: 0.65s; }
+
+/* ---------- Float / Pulse Glow ---------- */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.58 0.168 247.68 / 0.45); }
+  70% { box-shadow: 0 0 0 14px oklch(0.58 0.168 247.68 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.58 0.168 247.68 / 0); }
+}
+.pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
+
+/* ---------- Shimmer (CTA sheen) ---------- */
+@keyframes shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+.shimmer-on-hover { position: relative; overflow: hidden; }
+.shimmer-on-hover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.shimmer-on-hover:hover::after { animation: shimmer 0.9s ease-out; }
+
+/* ---------- Animated gradient text ---------- */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gradient-text {
+  background: linear-gradient(90deg, var(--primary), var(--bright), var(--primary));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+/* ---------- Card lift ---------- */
+.lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -20px oklch(0.17 0.0208 264.35 / 0.18);
+}
+
+/* ---------- Image zoom on hover ---------- */
+.img-zoom { overflow: hidden; }
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img { transform: scale(1.06); }
+
+/* ---------- Underline link ---------- */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: "";
+  position: absolute; left: 0; bottom: -2px;
+  width: 100%; height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-fade, .reveal-scale { opacity: 1 !important; animation: none !important; }
+  .reveal.in-view > * { animation: none !important; }
+  .animate-float, .pulse-ring, .gradient-text, .animate-marquee { animation: none !important; }
+}

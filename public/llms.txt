@@ -1,0 +1,38 @@
+# Secure Traces
+
+> Security-first enterprise technology partner delivering AI, cybersecurity, Oracle & Cloud ERP, OT security, and industry-specific solutions for healthcare, insurance, and critical infrastructure.
+
+Secure Traces helps enterprises protect, modernize, and scale — combining AI-driven automation with research-backed cybersecurity and deep expertise in Oracle Cloud, SOC operations, and OT/ICS environments.
+
+## Pages
+
+- [Home](/): AI-first technology partner overview.
+- [About](/about): Company story, leadership, and accreditations.
+- [Vision](/vision): Mission and long-term vision.
+- [Services](/services): All service pillars and capabilities.
+- [Products](/products): Product portfolio and platform offerings.
+- [Blog](/blog): Insights on cybersecurity, AI governance, and enterprise IT.
+- [Contact](/contact): Phone, email, and consultation requests.
+
+## Services
+
+- [AI & Agentic Automation](/services/ai-solutions): Agentic AI, MCP gateways, and governed AI delivery.
+- [Cybersecurity](/services/cybersecurity): SOC operations, threat detection, and vulnerability management.
+- [Oracle & Cloud ERP](/services/oracle-cloud-erp): Oracle Fusion, cloud modernization, and finance solutions.
+- [OT Security](/services/ot-security): Industrial control and critical infrastructure protection.
+- [Healthcare & Pharmacy](/services/healthcare-pharmacy): HIPAA-aligned platforms for providers and PBMs.
+- [Insurance (P&C)](/services/insurance-pc): Property & casualty insurance software solutions.
+- [Workforce Enablement](/services/workforce-enablement): Oracle HCM and modern workforce platforms.
+
+## Blog
+
+- [What Is an MCP Gateway](/blog/what-is-an-mcp-gateway): Why the governance layer decides whether agentic AI scales or collapses.
+- [Why Healthcare Is the Biggest Target for Cyber Attacks](/blog/why-healthcare-is-the-biggest-target-for-cyber-attacks): Threat landscape for hospitals and providers.
+- [AI Governance = Cybersecurity 2.0](/blog/ai-governance-cybersecurity-2-0): Why security teams must lead the AI era.
+- [The Pitfalls of DIY SOC Operations](/blog/pitfalls-of-diy-soc-operations): Why AI-driven security changes the equation for SMBs.
+- [Enhancing Cybersecurity with ChatGPT](/blog/enhancing-cybersecurity-with-chatgpt): Practical uses of LLMs in security workflows.
+
+## Optional
+
+- [Help & Support](/help-support): Contact channels and response times.
+- [Terms & Conditions](/terms-conditions): Site terms.
