@@ -1,24 +1,42 @@
 import { useState, useEffect } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, ChevronDown } from "lucide-react";
 import logoDark from "@/assets/logo-dark-text.png";
 import logoLight from "@/assets/logo.png";
-import capabilityPdf from "@/assets/capability-statement.pdf";
 import { useTheme } from "./ThemeProvider";
+import { services } from "@/data/services";
 
-const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/services", label: "Services" },
-  { to: "/products", label: "Products" },
-  { to: "/vision", label: "Vision" },
+type NavChild = { to: string; label: string; hash?: string };
+type NavLink = { to: string; label: string; children?: NavChild[] };
+
+const serviceChildren: NavChild[] = services.map((s) => ({
+  to: `/services/${s.slug}`,
+  label: s.name,
+}));
+
+const productChildren: NavChild[] = [
+  { to: "/products", hash: "ai-code-review", label: "AI-Driven Code Review" },
+  { to: "/products", hash: "attack-surface", label: "Continuous Attack Surface Management" },
+  { to: "/products", hash: "soc-automation", label: "Agentic AI SOC Automation" },
+];
+
+const insightsChildren: NavChild[] = [
   { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/about", label: "About Us" },
+  { to: "/vision", label: "Vision" },
+];
+
+const navLinks: NavLink[] = [
+  { to: "/services", label: "Services", children: serviceChildren },
+  { to: "/products", label: "Products", children: productChildren },
+  { to: "/blog", label: "Insights", children: insightsChildren },
 ];
 
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
   const { theme, toggleTheme } = useTheme();
@@ -80,35 +98,80 @@ export function Navigation() {
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex lg:gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`text-sm lg:text-[15px] font-medium transition-colors ${
-                  isTransparent
-                    ? isLightHero
-                      ? currentPath === link.to
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                      : currentPath === link.to
-                        ? "text-white"
-                        : "text-white/80 hover:text-white"
-                    : currentPath === link.to
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-primary"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const active =
+                currentPath === link.to ||
+                (link.children && currentPath.startsWith(link.to + "/"));
+              const linkColor = isTransparent
+                ? isLightHero
+                  ? active
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                  : active
+                    ? "text-white"
+                    : "text-white/80 hover:text-white"
+                : active
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-primary";
+
+              if (!link.children) {
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className={`text-[17px] lg:text-[19px] font-medium transition-colors ${linkColor}`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              }
+
+              return (
+                <div key={link.to} className="group relative">
+                  <Link
+                    to={link.to}
+                    className={`inline-flex items-center gap-1 text-[17px] lg:text-[19px] font-medium transition-colors ${linkColor}`}
+                  >
+                    {link.label}
+                    <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
+                  </Link>
+                  <div className="invisible absolute left-1/2 top-full z-50 w-[320px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
+                    <div className="overflow-hidden rounded-xl border border-hairline bg-surface/95 shadow-xl backdrop-blur-md">
+                      <ul className="py-2">
+                        {link.children.map((child) => {
+                          const href = child.hash ? `${child.to}#${child.hash}` : child.to;
+                          return (
+                            <li key={href}>
+                              <a
+                                href={href}
+                                className="block px-4 py-2.5 text-base text-foreground/85 hover:bg-muted hover:text-primary transition-colors"
+                              >
+                                {child.label}
+                              </a>
+                            </li>
+                          );
+                        })}
+                        <li className="mt-1 border-t border-hairline">
+                          <Link
+                            to={link.to}
+                            className="block px-4 py-2.5 text-base font-medium text-primary hover:bg-muted transition-colors"
+                          >
+                            View all {link.label.toLowerCase()} →
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </nav>
 
           <div className="hidden items-center gap-4 lg:flex">
             {ThemeToggle}
-            <a
-              href={capabilityPdf}
-              download="SecureTracesCapabilityStatement.pdf"
-              className={`px-4 py-2 text-sm font-medium transition-colors ${
+            <Link
+              to="/contact"
+              className={`px-5 py-2 text-base font-medium transition-colors ${
                 isTransparent
                   ? isLightHero
                     ? "bg-foreground text-background hover:bg-foreground/90"
@@ -116,8 +179,8 @@ export function Navigation() {
                   : "bg-primary text-primary-foreground hover:bg-bright"
               }`}
             >
-              Capability Statement
-            </a>
+              Contact
+            </Link>
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
@@ -140,25 +203,70 @@ export function Navigation() {
               <X className="h-6 w-6" />
             </button>
           </div>
-          <nav className="flex flex-col gap-6 px-6 py-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`text-2xl font-medium transition-colors ${
-                  currentPath === link.to ? "text-primary" : "text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <a
-              href={capabilityPdf}
-              download="SecureTracesCapabilityStatement.pdf"
+          <nav className="flex flex-col gap-4 px-6 py-8 overflow-y-auto">
+            {navLinks.map((link) => {
+              const isActive = currentPath === link.to;
+              if (!link.children) {
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className={`text-2xl font-medium transition-colors ${
+                      isActive ? "text-primary" : "text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              }
+              const expanded = mobileExpanded === link.to;
+              return (
+                <div key={link.to} className="flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <Link
+                      to={link.to}
+                      className={`text-2xl font-medium transition-colors ${
+                        isActive ? "text-primary" : "text-foreground"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setMobileExpanded(expanded ? null : link.to)}
+                      aria-label={`Toggle ${link.label} submenu`}
+                      className="p-2 text-foreground"
+                    >
+                      <ChevronDown className={`h-5 w-5 transition-transform ${expanded ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
+                  {expanded && (
+                    <ul className="mt-2 flex flex-col gap-2 border-l border-hairline pl-4">
+                      {link.children.map((child) => {
+                        const href = child.hash ? `${child.to}#${child.hash}` : child.to;
+                        return (
+                          <li key={href}>
+                            <a
+                              href={href}
+                              className="block py-1 text-base text-muted-foreground hover:text-primary"
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              {child.label}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+            <Link
+              to="/contact"
               className="mt-4 bg-primary px-4 py-3 text-center text-lg font-medium text-primary-foreground"
             >
-              Capability Statement
-            </a>
+              Contact
+            </Link>
           </nav>
         </div>
       )}

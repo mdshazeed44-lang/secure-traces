@@ -14,6 +14,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { ThemeProvider } from "../components/ThemeProvider";
+import { Breadcrumbs } from "../components/Breadcrumbs";
+import { SITE_URL, SITE_NAME, ORG_LOGO } from "../config/site";
 
 function NotFoundComponent() {
   return (
@@ -111,11 +113,45 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "Secure Traces",
-          url: "https://securetraces.lovable.app",
-          logo: "https://securetraces.lovable.app/favicon.png",
+          name: SITE_NAME,
+          legalName: "Secure Traces Inc.",
+          url: SITE_URL,
+          logo: ORG_LOGO,
+          foundingDate: "2017",
+          email: "info@securetraces.com",
+          telephone: "+1-678-459-5255",
           description:
             "Security-first technology that protects, modernizes, and scales enterprise environments. Cybersecurity, AI, cloud, Oracle, and OT solutions.",
+          areaServed: ["US", "AE", "IN"],
+          knowsAbout: [
+            "Cybersecurity",
+            "Security Operations Center",
+            "Agentic AI",
+            "Oracle Cloud Infrastructure",
+            "Oracle ERP",
+            "OT Security",
+            "ICS/SCADA Security",
+            "HIPAA Compliance",
+            "GxP Compliance",
+            "Property and Casualty Insurance Technology",
+          ],
+          hasCredential: [
+            {
+              "@type": "EducationalOccupationalCredential",
+              name: "ISO 9001",
+              credentialCategory: "certification",
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              name: "ISO/IEC 20000-1:2018",
+              credentialCategory: "certification",
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              name: "NMSDC Certification",
+              credentialCategory: "certification",
+            },
+          ],
           address: {
             "@type": "PostalAddress",
             streetAddress: "270 Prospect Pl",
@@ -165,6 +201,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <Navigation />
+        <Breadcrumbs />
         <main>
           <Outlet />
         </main>

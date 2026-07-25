@@ -281,3 +281,128 @@ export const posts: Post[] = [
 ];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+
+// ---------- Author profiles ----------
+
+export type AuthorProfile = {
+  type: "Person" | "Organization";
+  name: string;
+  jobTitle: string;
+  credentials?: string;
+  description: string;
+  url?: string;
+};
+
+export const ORG_AUTHOR: AuthorProfile = {
+  type: "Organization",
+  name: "Secure Traces Security Research Team",
+  jobTitle: "Security research collective",
+  credentials: "SOC analysts · AI governance architects · Compliance advisors",
+  description:
+    "The Secure Traces Security Research Team is a multidisciplinary group of SOC analysts, AI governance architects, healthcare and pharma domain experts, and compliance advisors publishing field notes from live client engagements across regulated enterprise environments.",
+  url: "https://securetraces.com/about",
+};
+
+export const authorProfiles: Record<string, AuthorProfile> = {
+  "Natraj Subramaniam": {
+    type: "Person",
+    name: "Natraj Subramaniam",
+    jobTitle: "Founder & CEO, Secure Traces",
+    credentials: "30+ years in enterprise cybersecurity · Former Verint · Former GE",
+    description:
+      "Natraj is the Founder and CEO of Secure Traces with over three decades of experience in enterprise cybersecurity, cloud infrastructure, and IT modernization. He has held senior security and architecture roles at Verint and GE, and advises boards on AI governance, SOC modernization, and cyber-risk strategy.",
+    url: "https://securetraces.com/about",
+  },
+};
+
+export function getPostAuthor(post: Post): AuthorProfile {
+  if (post.author && authorProfiles[post.author.name]) return authorProfiles[post.author.name];
+  return ORG_AUTHOR;
+}
+
+// ---------- Dates & word count ----------
+
+export function getPostDates(post: Post): { publishedISO: string; modifiedISO: string; modifiedLabel: string } {
+  const d = new Date(post.date);
+  const iso = isNaN(d.getTime()) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10);
+  // No separate revision history yet — modified mirrors published.
+  return { publishedISO: iso, modifiedISO: iso, modifiedLabel: post.date };
+}
+
+export function getPostWordCount(post: Post): number {
+  return post.content.reduce((n, b) => {
+    const text =
+      b.type === "ul" ? b.items.join(" ") : b.type === "callout" ? `${b.title} ${b.text}` : b.text;
+    return n + text.split(/\s+/).filter(Boolean).length;
+  }, 0);
+}
+
+// ---------- Keywords & related links ----------
+
+export const postKeywords: Record<string, string[]> = {
+  "what-is-an-mcp-gateway": [
+    "MCP Gateway",
+    "Model Context Protocol",
+    "agentic AI",
+    "AI governance",
+    "OAuth 2.1",
+    "enterprise AI security",
+  ],
+  "why-healthcare-is-the-biggest-target-for-cyber-attacks": [
+    "healthcare cybersecurity",
+    "patient data protection",
+    "medical device security",
+    "HIPAA",
+    "ransomware",
+    "telemedicine security",
+  ],
+  "ai-governance-cybersecurity-2-0": [
+    "AI governance",
+    "cybersecurity 2.0",
+    "shadow AI",
+    "model risk management",
+    "SOC",
+    "AI compliance",
+  ],
+  "pitfalls-of-diy-soc-operations": [
+    "SOC",
+    "managed SOC",
+    "MDR",
+    "AI-driven security",
+    "SIEM",
+    "cybersecurity operations",
+  ],
+  "enhancing-cybersecurity-with-chatgpt": [
+    "ChatGPT",
+    "generative AI",
+    "threat intelligence",
+    "incident response",
+    "SecOps",
+    "AI in cybersecurity",
+  ],
+};
+
+export type RelatedLinks = { posts: string[]; service: { slug: string; name: string } };
+
+export const relatedLinks: Record<string, RelatedLinks> = {
+  "what-is-an-mcp-gateway": {
+    posts: ["ai-governance-cybersecurity-2-0", "enhancing-cybersecurity-with-chatgpt"],
+    service: { slug: "ai-solutions", name: "AI Solutions & Agentic Systems" },
+  },
+  "why-healthcare-is-the-biggest-target-for-cyber-attacks": {
+    posts: ["pitfalls-of-diy-soc-operations", "ai-governance-cybersecurity-2-0"],
+    service: { slug: "healthcare-pharmacy", name: "Healthcare & Pharma Solutions" },
+  },
+  "ai-governance-cybersecurity-2-0": {
+    posts: ["what-is-an-mcp-gateway", "enhancing-cybersecurity-with-chatgpt"],
+    service: { slug: "ai-solutions", name: "AI Solutions & Agentic Systems" },
+  },
+  "pitfalls-of-diy-soc-operations": {
+    posts: ["enhancing-cybersecurity-with-chatgpt", "ai-governance-cybersecurity-2-0"],
+    service: { slug: "cybersecurity", name: "Cybersecurity & Resilience" },
+  },
+  "enhancing-cybersecurity-with-chatgpt": {
+    posts: ["ai-governance-cybersecurity-2-0", "pitfalls-of-diy-soc-operations"],
+    service: { slug: "cybersecurity", name: "Cybersecurity & Resilience" },
+  },
+};

@@ -10,9 +10,9 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Request a secure consultation. Call 678-459-5255 or email info@securetraces.com." },
       { property: "og:title", content: "Contact | Secure Traces" },
       { property: "og:description", content: "Request a secure consultation. Call 678-459-5255 or email info@securetraces.com." },
-      { property: "og:url", content: "https://securetraces.lovable.app/contact" },
+      { property: "og:url", content: "https://securetraces.com/contact" },
     ],
-    links: [{ rel: "canonical", href: "https://securetraces.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: "https://securetraces.com/contact" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/contact")({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           name: "Secure Traces",
-          url: "https://securetraces.lovable.app/contact",
+          url: "https://securetraces.com/contact",
           telephone: "+1-678-459-5255",
           email: "info@securetraces.com",
           address: {
@@ -217,7 +217,7 @@ function ContactPage() {
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Form */}
             <Reveal className="lg:col-span-7">
-              <div className="relative overflow-hidden rounded-3xl border border-hairline bg-surface p-6 shadow-xl lg:p-10">
+              <div className="relative overflow-hidden rounded-2xl border border-hairline bg-surface p-6 shadow-xl lg:p-10">
                 <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
                 <div className="relative">
                   <p className="section-marker">SEND US A MESSAGE</p>
@@ -304,7 +304,7 @@ function ContactPage() {
             {/* Sidebar: Office card + Map + Social */}
             <Reveal delay={120} className="lg:col-span-5">
               <div className="space-y-6">
-                <div className="rounded-3xl border border-hairline bg-surface p-8">
+                <div className="rounded-2xl border border-hairline bg-surface p-8">
                   <p className="section-marker">OUR OFFICE</p>
                   <h3
                     className="mt-3 text-xl font-semibold text-foreground"
@@ -325,7 +325,7 @@ function ContactPage() {
                   </a>
                 </div>
 
-                <div className="overflow-hidden rounded-3xl border border-hairline shadow-xl">
+                <div className="overflow-hidden rounded-2xl border border-hairline shadow-xl">
                   <iframe
                     title="Secure Traces office location"
                     src="https://www.google.com/maps?q=270+Prospect+Pl+Alpharetta+GA+30005&output=embed"
@@ -337,7 +337,7 @@ function ContactPage() {
                   />
                 </div>
 
-                <div className="rounded-3xl border border-hairline bg-surface p-8">
+                <div className="rounded-2xl border border-hairline bg-surface p-8">
                   <p className="section-marker">FOLLOW US</p>
                   <div className="mt-4 flex gap-3">
                     <a

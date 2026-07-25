@@ -17,14 +17,17 @@ import { Route as AlApplicationDevelopmentRouteImport } from './routes/al-applic
 import { Route as BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRouteImport } from './routes/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HelpSupportRouteImport } from './routes/help-support'
 import { Route as HowHackersBreakInCommonAttackMethodsExplainedRouteImport } from './routes/how-hackers-break-in-common-attack-methods-explained'
 import { Route as HowVulnerabilityManagementCanPreventCostlyCyberAttacksRouteImport } from './routes/how-vulnerability-management-can-prevent-costly-cyber-attacks'
 import { Route as InsuranceSoftwareDevelopmentRouteImport } from './routes/insurance-software-development'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as OracleFusionAndFinanceSolutionsRouteImport } from './routes/oracle-fusion-and-finance-solutions'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PropertyAndCasualtyPcItSolutionsRouteImport } from './routes/property-and-casualty-pc-it-solutions'
 import { Route as SecurityAssessmentsRouteImport } from './routes/security-assessments'
+import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SocOperationsAndThreatDetectionRouteImport } from './routes/soc-operations-and-threat-detection'
 import { Route as TermsConditionsRouteImport } from './routes/terms-conditions'
@@ -35,6 +38,7 @@ import { Route as WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRouteImpo
 import { Route as WhyHealthcareIsTheBiggestTargetForCyberAttacksRouteImport } from './routes/why-healthcare-is-the-biggest-target-for-cyber-attacks'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
@@ -82,6 +86,11 @@ const ContactUsRoute = ContactUsRouteImport.update({
   path: '/contact-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HelpSupportRoute = HelpSupportRouteImport.update({
   id: '/help-support',
   path: '/help-support',
@@ -105,6 +114,11 @@ const InsuranceSoftwareDevelopmentRoute =
     path: '/insurance-software-development',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OracleFusionAndFinanceSolutionsRoute =
   OracleFusionAndFinanceSolutionsRouteImport.update({
     id: '/oracle-fusion-and-finance-solutions',
@@ -125,6 +139,11 @@ const PropertyAndCasualtyPcItSolutionsRoute =
 const SecurityAssessmentsRoute = SecurityAssessmentsRouteImport.update({
   id: '/security-assessments',
   path: '/security-assessments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -180,6 +199,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
+  id: '/industries/$slug',
+  path: '/industries/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -200,14 +224,17 @@ export interface FileRoutesByFullPath {
   '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises': typeof BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRoute
   '/contact': typeof ContactRoute
   '/contact-us': typeof ContactUsRoute
+  '/faq': typeof FaqRoute
   '/help-support': typeof HelpSupportRoute
   '/how-hackers-break-in-common-attack-methods-explained': typeof HowHackersBreakInCommonAttackMethodsExplainedRoute
   '/how-vulnerability-management-can-prevent-costly-cyber-attacks': typeof HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute
   '/insurance-software-development': typeof InsuranceSoftwareDevelopmentRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/oracle-fusion-and-finance-solutions': typeof OracleFusionAndFinanceSolutionsRoute
   '/products': typeof ProductsRoute
   '/property-and-casualty-pc-it-solutions': typeof PropertyAndCasualtyPcItSolutionsRoute
   '/security-assessments': typeof SecurityAssessmentsRoute
+  '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/soc-operations-and-threat-detection': typeof SocOperationsAndThreatDetectionRoute
   '/terms-conditions': typeof TermsConditionsRoute
@@ -217,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era': typeof WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRoute
   '/why-healthcare-is-the-biggest-target-for-cyber-attacks': typeof WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -230,14 +258,17 @@ export interface FileRoutesByTo {
   '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises': typeof BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRoute
   '/contact': typeof ContactRoute
   '/contact-us': typeof ContactUsRoute
+  '/faq': typeof FaqRoute
   '/help-support': typeof HelpSupportRoute
   '/how-hackers-break-in-common-attack-methods-explained': typeof HowHackersBreakInCommonAttackMethodsExplainedRoute
   '/how-vulnerability-management-can-prevent-costly-cyber-attacks': typeof HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute
   '/insurance-software-development': typeof InsuranceSoftwareDevelopmentRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/oracle-fusion-and-finance-solutions': typeof OracleFusionAndFinanceSolutionsRoute
   '/products': typeof ProductsRoute
   '/property-and-casualty-pc-it-solutions': typeof PropertyAndCasualtyPcItSolutionsRoute
   '/security-assessments': typeof SecurityAssessmentsRoute
+  '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/soc-operations-and-threat-detection': typeof SocOperationsAndThreatDetectionRoute
   '/terms-conditions': typeof TermsConditionsRoute
@@ -247,6 +278,7 @@ export interface FileRoutesByTo {
   '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era': typeof WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRoute
   '/why-healthcare-is-the-biggest-target-for-cyber-attacks': typeof WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/blog': typeof BlogIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -261,14 +293,17 @@ export interface FileRoutesById {
   '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises': typeof BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRoute
   '/contact': typeof ContactRoute
   '/contact-us': typeof ContactUsRoute
+  '/faq': typeof FaqRoute
   '/help-support': typeof HelpSupportRoute
   '/how-hackers-break-in-common-attack-methods-explained': typeof HowHackersBreakInCommonAttackMethodsExplainedRoute
   '/how-vulnerability-management-can-prevent-costly-cyber-attacks': typeof HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute
   '/insurance-software-development': typeof InsuranceSoftwareDevelopmentRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/oracle-fusion-and-finance-solutions': typeof OracleFusionAndFinanceSolutionsRoute
   '/products': typeof ProductsRoute
   '/property-and-casualty-pc-it-solutions': typeof PropertyAndCasualtyPcItSolutionsRoute
   '/security-assessments': typeof SecurityAssessmentsRoute
+  '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/soc-operations-and-threat-detection': typeof SocOperationsAndThreatDetectionRoute
   '/terms-conditions': typeof TermsConditionsRoute
@@ -278,6 +313,7 @@ export interface FileRoutesById {
   '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era': typeof WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRoute
   '/why-healthcare-is-the-biggest-target-for-cyber-attacks': typeof WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -293,14 +329,17 @@ export interface FileRouteTypes {
     | '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
     | '/contact'
     | '/contact-us'
+    | '/faq'
     | '/help-support'
     | '/how-hackers-break-in-common-attack-methods-explained'
     | '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
     | '/insurance-software-development'
+    | '/llms-full.txt'
     | '/oracle-fusion-and-finance-solutions'
     | '/products'
     | '/property-and-casualty-pc-it-solutions'
     | '/security-assessments'
+    | '/sitemap'
     | '/sitemap.xml'
     | '/soc-operations-and-threat-detection'
     | '/terms-conditions'
@@ -310,6 +349,7 @@ export interface FileRouteTypes {
     | '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
     | '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
     | '/blog/$slug'
+    | '/industries/$slug'
     | '/services/$slug'
     | '/blog/'
     | '/services/'
@@ -323,14 +363,17 @@ export interface FileRouteTypes {
     | '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
     | '/contact'
     | '/contact-us'
+    | '/faq'
     | '/help-support'
     | '/how-hackers-break-in-common-attack-methods-explained'
     | '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
     | '/insurance-software-development'
+    | '/llms-full.txt'
     | '/oracle-fusion-and-finance-solutions'
     | '/products'
     | '/property-and-casualty-pc-it-solutions'
     | '/security-assessments'
+    | '/sitemap'
     | '/sitemap.xml'
     | '/soc-operations-and-threat-detection'
     | '/terms-conditions'
@@ -340,6 +383,7 @@ export interface FileRouteTypes {
     | '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
     | '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
     | '/blog/$slug'
+    | '/industries/$slug'
     | '/services/$slug'
     | '/blog'
     | '/services'
@@ -353,14 +397,17 @@ export interface FileRouteTypes {
     | '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
     | '/contact'
     | '/contact-us'
+    | '/faq'
     | '/help-support'
     | '/how-hackers-break-in-common-attack-methods-explained'
     | '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
     | '/insurance-software-development'
+    | '/llms-full.txt'
     | '/oracle-fusion-and-finance-solutions'
     | '/products'
     | '/property-and-casualty-pc-it-solutions'
     | '/security-assessments'
+    | '/sitemap'
     | '/sitemap.xml'
     | '/soc-operations-and-threat-detection'
     | '/terms-conditions'
@@ -370,6 +417,7 @@ export interface FileRouteTypes {
     | '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
     | '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
     | '/blog/$slug'
+    | '/industries/$slug'
     | '/services/$slug'
     | '/blog/'
     | '/services/'
@@ -384,14 +432,17 @@ export interface RootRouteChildren {
   BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRoute: typeof BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRoute
   ContactRoute: typeof ContactRoute
   ContactUsRoute: typeof ContactUsRoute
+  FaqRoute: typeof FaqRoute
   HelpSupportRoute: typeof HelpSupportRoute
   HowHackersBreakInCommonAttackMethodsExplainedRoute: typeof HowHackersBreakInCommonAttackMethodsExplainedRoute
   HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute: typeof HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute
   InsuranceSoftwareDevelopmentRoute: typeof InsuranceSoftwareDevelopmentRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   OracleFusionAndFinanceSolutionsRoute: typeof OracleFusionAndFinanceSolutionsRoute
   ProductsRoute: typeof ProductsRoute
   PropertyAndCasualtyPcItSolutionsRoute: typeof PropertyAndCasualtyPcItSolutionsRoute
   SecurityAssessmentsRoute: typeof SecurityAssessmentsRoute
+  SitemapRoute: typeof SitemapRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SocOperationsAndThreatDetectionRoute: typeof SocOperationsAndThreatDetectionRoute
   TermsConditionsRoute: typeof TermsConditionsRoute
@@ -401,6 +452,7 @@ export interface RootRouteChildren {
   WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRoute: typeof WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRoute
   WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute: typeof WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  IndustriesSlugRoute: typeof IndustriesSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -464,6 +516,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/help-support': {
       id: '/help-support'
       path: '/help-support'
@@ -492,6 +551,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsuranceSoftwareDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/oracle-fusion-and-finance-solutions': {
       id: '/oracle-fusion-and-finance-solutions'
       path: '/oracle-fusion-and-finance-solutions'
@@ -518,6 +584,13 @@ declare module '@tanstack/react-router' {
       path: '/security-assessments'
       fullPath: '/security-assessments'
       preLoaderRoute: typeof SecurityAssessmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -590,6 +663,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/$slug': {
+      id: '/industries/$slug'
+      path: '/industries/$slug'
+      fullPath: '/industries/$slug'
+      preLoaderRoute: typeof IndustriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -617,16 +697,19 @@ const rootRouteChildren: RootRouteChildren = {
     BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRoute,
   ContactRoute: ContactRoute,
   ContactUsRoute: ContactUsRoute,
+  FaqRoute: FaqRoute,
   HelpSupportRoute: HelpSupportRoute,
   HowHackersBreakInCommonAttackMethodsExplainedRoute:
     HowHackersBreakInCommonAttackMethodsExplainedRoute,
   HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute:
     HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute,
   InsuranceSoftwareDevelopmentRoute: InsuranceSoftwareDevelopmentRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   OracleFusionAndFinanceSolutionsRoute: OracleFusionAndFinanceSolutionsRoute,
   ProductsRoute: ProductsRoute,
   PropertyAndCasualtyPcItSolutionsRoute: PropertyAndCasualtyPcItSolutionsRoute,
   SecurityAssessmentsRoute: SecurityAssessmentsRoute,
+  SitemapRoute: SitemapRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SocOperationsAndThreatDetectionRoute: SocOperationsAndThreatDetectionRoute,
   TermsConditionsRoute: TermsConditionsRoute,
@@ -638,6 +721,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute:
     WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute,
   BlogSlugRoute: BlogSlugRoute,
+  IndustriesSlugRoute: IndustriesSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,

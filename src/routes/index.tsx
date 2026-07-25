@@ -29,13 +29,13 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "AI-first technology partner delivering agentic AI, healthcare modernization, and cybersecurity — helping enterprises accelerate with confidence." },
       { property: "og:title", content: "Secure Traces | AI-Driven Enterprise Acceleration" },
       { property: "og:description", content: "AI-first technology partner. Agentic AI, Healthcare, and Cybersecurity built for the modern enterprise." },
-      { property: "og:url", content: "https://securetraces.lovable.app/" },
+      { property: "og:url", content: "https://securetraces.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Secure Traces | AI-Driven Enterprise Acceleration" },
       { name: "twitter:description", content: "Agentic AI, healthcare modernization, and cybersecurity for the modern enterprise." },
     ],
-    links: [{ rel: "canonical", href: "https://securetraces.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://securetraces.com/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Secure Traces",
-          url: "https://securetraces.lovable.app/",
+          url: "https://securetraces.com/",
           publisher: { "@type": "Organization", name: "Secure Traces" },
         }),
       },
@@ -129,19 +129,19 @@ function Starfield({ theme }: { theme: "light" | "dark" }) {
 
 
 const services = [
-  { tag: "AI / ML", name: "Artificial Intelligence (AI) Solutions & Services", desc: "Accelerate innovation and scalable decision-making with custom AI models, agentic automation, and secure ML pipelines built for the enterprise.", image: svcAi },
-  { tag: "HEALTHCARE / PHARMA", name: "AI-Driven Healthcare & Pharmacy Solutions", desc: "AI-powered, compliant clinical and pharmacy technology — engineered for HIPAA, GxP, and modern healthcare workflows.", image: svcHealth },
-  { tag: "CYBERSECURITY", name: "Cybersecurity", desc: "Proactive defense, intelligent threat detection, and resilient protection — keeping your organization secure across every layer of the modern enterprise.", image: svcCyber },
-  { tag: "CLOUD / ERP", name: "Oracle Cloud Infrastructure, Oracle ERP & Cloud ERP", desc: "Modernize enterprise systems and operations with secure Oracle Cloud, OCI, and Cloud ERP deployments built for performance and resilience.", image: svcOracle },
-  { tag: "OT / INDUSTRIAL", name: "OT SOC — Operational Technology Security", desc: "Secure industrial environments and minimize operational risk with dedicated OT SOC monitoring across SCADA, ICS, and field systems.", image: svcOt },
-  { tag: "INSURANCE (P&C)", name: "Technology Solutions for Insurance (P&C)", desc: "Drive efficiency with data-driven underwriting, optimized claims processing, and modernized core insurance platforms.", image: svcInsurance },
-  { tag: "WORKFORCE", name: "Workforce Enablement Services", desc: "Align specialized AI, cybersecurity, and technology talent with your business needs through flexible engagement models.", image: svcWorkforce },
+  { tag: "AI / ML", slug: "ai-solutions", name: "Artificial Intelligence (AI) Solutions & Services", desc: "Accelerate innovation and scalable decision-making with custom AI models, agentic automation, and secure ML pipelines built for the enterprise.", image: svcAi },
+  { tag: "HEALTHCARE / PHARMA", slug: "healthcare-pharmacy", name: "AI-Driven Healthcare & Pharmacy Solutions", desc: "AI-powered, compliant clinical and pharmacy technology — engineered for HIPAA, GxP, and modern healthcare workflows.", image: svcHealth },
+  { tag: "CYBERSECURITY", slug: "cybersecurity", name: "Cybersecurity", desc: "Proactive defense, intelligent threat detection, and resilient protection — keeping your organization secure across every layer of the modern enterprise.", image: svcCyber },
+  { tag: "CLOUD / ERP", slug: "oracle-cloud-erp", name: "Oracle Cloud Infrastructure, Oracle ERP & Cloud ERP", desc: "Modernize enterprise systems and operations with secure Oracle Cloud, OCI, and Cloud ERP deployments built for performance and resilience.", image: svcOracle },
+  { tag: "OT / INDUSTRIAL", slug: "ot-security", name: "OT SOC — Operational Technology Security", desc: "Secure industrial environments and minimize operational risk with dedicated OT SOC monitoring across SCADA, ICS, and field systems.", image: svcOt },
+  { tag: "INSURANCE (P&C)", slug: "insurance-pc", name: "Technology Solutions for Insurance (P&C)", desc: "Drive efficiency with data-driven underwriting, optimized claims processing, and modernized core insurance platforms.", image: svcInsurance },
+  { tag: "WORKFORCE", slug: "workforce-enablement", name: "Workforce Enablement Services", desc: "Align specialized AI, cybersecurity, and technology talent with your business needs through flexible engagement models.", image: svcWorkforce },
 ];
 
 const products = [
-  { name: "Agentic AI", desc: "Autonomous agents, LLM pipelines, and intelligent automation that turn enterprise data into decisions and decisions into action.", stat: "12+", statLabel: "agents shipped" },
-  { name: "Healthcare & Pharma Modernization", desc: "AI-driven clinical, pharmacy, and payer platforms engineered for HIPAA, GxP, and regulated velocity.", stat: "50+", statLabel: "healthcare engagements" },
-  { name: "Cyber Defense & Resilience", desc: "24/7 SOC operations, threat research, and defense engineering that keep your enterprise secure and provably resilient.", badge: "24/7 SOC · MITRE-mapped", stat: "10K", statLabel: "sensors monitored" },
+  { name: "Agentic AI", slug: "ai-solutions", desc: "Autonomous agents, LLM pipelines, and intelligent automation that turn enterprise data into decisions and decisions into action.", stat: "12+", statLabel: "agents shipped" },
+  { name: "Healthcare & Pharma Modernization", slug: "healthcare-pharmacy", desc: "AI-driven clinical, pharmacy, and payer platforms engineered for HIPAA, GxP, and regulated velocity.", stat: "50+", statLabel: "healthcare engagements" },
+  { name: "Cyber Defense & Resilience", slug: "cybersecurity", desc: "24/7 SOC operations, threat research, and defense engineering that keep your enterprise secure and provably resilient.", badge: "24/7 SOC · MITRE-mapped", stat: "10K", statLabel: "sensors monitored" },
 ];
 
 const blogPosts = [
@@ -225,13 +225,13 @@ function TestimonialsBlock() {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-6">
             <div className="img-zoom relative overflow-hidden rounded-2xl border border-hairline shadow-xl">
               <img
                 src={whoWeAreImg}
                 alt="Trusted clients working with Secure Traces"
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-[4/3] w-full object-cover"
               />
               <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-full bg-background/95 px-4 py-2.5 shadow-lg backdrop-blur">
                 <span className="text-xs font-semibold text-foreground">Trusted Clients</span>
@@ -251,7 +251,7 @@ function TestimonialsBlock() {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="flex flex-col justify-between lg:col-span-7">
+          <Reveal delay={120} className="flex flex-col justify-between lg:col-span-6">
             <div>
               <div className="flex items-center gap-4">
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary to-bright text-primary-foreground shadow-lg">
@@ -311,7 +311,7 @@ function HomePage() {
     <div>
 
       {/* Hero — Starfield Warp */}
-      <section className="relative isolate flex h-[100svh] min-h-[640px] items-center overflow-hidden bg-[#F8F9FB] dark:bg-[#0a0b0e]">
+      <section className="relative isolate flex items-center overflow-hidden bg-[#F8F9FB] pt-28 pb-16 dark:bg-[#0a0b0e] lg:h-[100svh] lg:min-h-[640px] lg:py-0">
         <Starfield theme={theme} />
 
         {/* Vignette + accent glows for depth */}
@@ -991,7 +991,8 @@ function HomePage() {
                     </p>
                   </div>
                   <Link
-                    to="/services"
+                    to="/services/$slug"
+                    params={{ slug: service.slug }}
                     className="inline-flex w-fit items-center gap-3 rounded-full bg-foreground px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-background transition-all duration-300 hover:bg-primary hover:gap-4"
                   >
                     Learn More
@@ -1003,7 +1004,7 @@ function HomePage() {
                 <div className="relative min-h-[260px] overflow-hidden md:min-h-full">
                   <img
                     src={service.image}
-                    alt={service.name}
+                    alt={`${service.name} — enterprise service by Secure Traces`}
                     width={1024}
                     height={768}
                     loading="lazy"
@@ -1121,10 +1122,11 @@ function HomePage() {
               {products.map((product, i) => (
                 <Reveal key={product.name} delay={i * 100}>
                   <Link
-                    to="/products"
-                    className="group relative block overflow-hidden rounded-2xl border border-hairline bg-background p-6 lg:p-7 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_50px_-25px_rgba(46,163,255,0.4)]"
+                    to="/services/$slug"
+                    params={{ slug: product.slug }}
+                    className="group relative block overflow-hidden rounded-2xl border border-hairline bg-background p-7 lg:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_50px_-25px_rgba(46,163,255,0.4)]"
                   >
-                    <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
+                    <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-7">
                       {/* Stat */}
                       <div className="shrink-0 sm:w-32">
                         <div
@@ -1149,11 +1151,11 @@ function HomePage() {
                         >
                           {product.name}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                           {product.desc}
                         </p>
                         {product.badge && (
-                          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
+                          <div className="mt-6 flex items-center gap-2 self-start rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1.5">
                             <span className="inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
                             <span
                               className="text-base font-medium"
@@ -1163,7 +1165,7 @@ function HomePage() {
                             </span>
                           </div>
                         )}
-                        <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                        <div className="mt-10 flex items-center gap-3 self-start text-sm font-semibold text-primary">
                           <span>Learn more</span>
                           <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-primary/30 transition-all duration-300 group-hover:bg-primary group-hover:border-primary group-hover:text-background">
                             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -1214,7 +1216,7 @@ function HomePage() {
                 <div className="img-zoom overflow-hidden border border-hairline">
                   <img
                     src={post.img}
-                    alt={post.title}
+                    alt={`Featured image for the Secure Traces article: ${post.title}`}
                     width={1024}
                     height={768}
                     loading="lazy"
@@ -1304,7 +1306,7 @@ function HomePage() {
                 <div className="flex flex-1 items-center justify-center w-full overflow-hidden rounded dark:bg-white dark:p-3">
                   <img
                     src={cert.img}
-                    alt={cert.name}
+                    alt={`${cert.name} certification held by Secure Traces`}
                     className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -1328,7 +1330,22 @@ function HomePage() {
         </div>
       </section>
 
+      <HomeFAQ />
+
       <CTABand heading="Build your AI, Healthcare, and Cyber roadmap with us." />
     </div>
+  );
+}
+
+import { FAQSection as _FAQSectionHome } from "../components/FAQSection";
+import { homepageFAQs as _homepageFAQs } from "@/data/faqs";
+
+function HomeFAQ() {
+  return (
+    <_FAQSectionHome
+      items={_homepageFAQs}
+      heading="Frequently asked questions"
+      intro="Quick answers about Secure Traces, our industries, certifications, and how engagements start."
+    />
   );
 }

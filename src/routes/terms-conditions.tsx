@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SITE_URL } from "../config/site";
 
 export const Route = createFileRoute("/terms-conditions")({
   head: () => ({
@@ -7,8 +8,12 @@ export const Route = createFileRoute("/terms-conditions")({
       { name: "description", content: "The terms and conditions governing the use of the Secure Traces website and services." },
       { property: "og:title", content: "Terms & Conditions | Secure Traces" },
       { property: "og:description", content: "The terms and conditions governing the use of the Secure Traces website." },
+      { property: "og:url", content: `${SITE_URL}/terms-conditions` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "index,follow" },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/terms-conditions` }],
   }),
   component: TermsPage,
 });

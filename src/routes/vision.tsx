@@ -16,13 +16,13 @@ export const Route = createFileRoute("/vision")({
       { name: "description", content: "To become the world's most trusted cybersecurity and technology services partner." },
       { property: "og:title", content: "Vision | Secure Traces" },
       { property: "og:description", content: "To become the world's most trusted cybersecurity and technology services partner." },
-      { property: "og:url", content: "https://securetraces.lovable.app/vision" },
+      { property: "og:url", content: "https://securetraces.com/vision" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vision | Secure Traces" },
       { name: "twitter:description", content: "Our vision to become the world's most trusted cybersecurity and technology partner." },
     ],
-    links: [{ rel: "canonical", href: "https://securetraces.lovable.app/vision" }],
+    links: [{ rel: "canonical", href: "https://securetraces.com/vision" }],
   }),
   component: VisionPage,
 });
@@ -67,35 +67,36 @@ function CountUp({ end, suffix = "" }: { end: number; suffix?: string }) {
 function VisionPage() {
   return (
     <div>
-      {/* Hero — light editorial split */}
-      <section className="relative isolate overflow-hidden bg-background">
+      {/* Hero — premium editorial split */}
+      <section className="relative isolate flex items-center overflow-hidden bg-background pt-28 pb-16 lg:min-h-[100svh] lg:py-0">
         {/* Soft ambient glows */}
-        <div className="pointer-events-none absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-primary/10 blur-[140px]" />
-        <div className="pointer-events-none absolute -bottom-40 -right-20 h-[480px] w-[480px] rounded-full bg-[#ff4b2b]/8 blur-[140px]" />
+        <div className="pointer-events-none absolute -top-48 -left-48 h-[620px] w-[620px] rounded-full bg-primary/[0.09] blur-[160px]" />
+        <div className="pointer-events-none absolute -bottom-48 -right-32 h-[580px] w-[580px] rounded-full bg-[#ff4b2b]/[0.06] blur-[160px]" />
         {/* Subtle dot pattern */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          className="pointer-events-none absolute inset-0 opacity-[0.28]"
           style={{
             backgroundImage: "radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-            maskImage: "radial-gradient(ellipse at center, black 30%, transparent 80%)",
+            backgroundSize: "34px 34px",
+            maskImage: "radial-gradient(ellipse at center, black 25%, transparent 75%)",
           }}
         />
 
-        <div className="relative mx-auto max-w-[1480px] px-6 pt-32 pb-24 lg:px-8 lg:pt-40 lg:pb-32">
-          <div className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <Reveal className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.03] px-4 py-1.5 backdrop-blur-sm">
-                <span className="relative flex h-1.5 w-1.5">
+        <div className="relative mx-auto w-full max-w-[1480px] px-6 pt-20 pb-12 lg:px-8 lg:pt-24 lg:pb-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+            <Reveal className="lg:col-span-6 xl:col-span-5">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-foreground/10 bg-foreground/[0.03] px-4 py-1.5 backdrop-blur-sm">
+                <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.32em] text-muted-foreground">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
                   Our Vision
                 </span>
               </div>
+
               <h1
-                className="mt-7 text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[4.25rem] xl:text-[4.75rem]"
+                className="mt-5 text-[2.5rem] font-bold leading-[1.05] tracking-[-0.025em] text-foreground sm:text-[2.75rem] md:text-5xl lg:text-[3.25rem] xl:text-[3.75rem]"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
                 The world&apos;s most{" "}
@@ -103,65 +104,43 @@ function VisionPage() {
                   <span className="relative z-10 bg-gradient-to-r from-primary via-[#2b8dd8] to-[#ff4b2b] bg-clip-text text-transparent">
                     trusted
                   </span>
-                  <span className="absolute -bottom-1 left-0 h-[8px] w-full rounded-full bg-primary/25 blur-md" />
+                  <span className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-primary/20 blur-sm" />
                 </span>{" "}
-                partner in cybersecurity <span className="text-foreground/50">&</span> technology.
+                partner in cybersecurity <span className="text-foreground/45">&</span> technology.
               </h1>
-              <p className="mt-7 max-w-xl text-[15px] leading-[1.7] text-muted-foreground lg:text-lg">
+
+              <p className="mt-5 max-w-lg text-base leading-[1.65] text-muted-foreground lg:text-[16px]">
                 Envisioning a safer, smarter future for global healthcare and pharma — driven by
                 AI, secured by design, and guided by domain experts.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_12px_40px_-10px_rgba(46,163,255,0.35)] transition-all hover:bg-bright hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_14px_45px_-12px_rgba(46,163,255,0.38)] transition-all hover:bg-bright hover:-translate-y-0.5"
                 >
                   Partner with us
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/[0.03] px-7 py-3.5 text-sm font-semibold text-foreground/90 backdrop-blur-sm transition-colors hover:border-foreground/25 hover:bg-foreground/[0.06]"
+                  className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/[0.03] px-6 py-3 text-sm font-semibold text-foreground/90 backdrop-blur-sm transition-colors hover:border-foreground/25 hover:bg-foreground/[0.06]"
                 >
                   Explore services
                 </Link>
               </div>
-
-              {/* Hero mini stats */}
-              <div className="mt-14 grid max-w-lg grid-cols-3 gap-8 border-t border-foreground/10 pt-8">
-                {[
-                  { v: "50+", l: "Solutions" },
-                  { v: "100+", l: "Experts" },
-                  { v: "3+", l: "Centers" },
-                ].map((s) => (
-                  <div key={s.l}>
-                    <div
-                      className="bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-2xl font-semibold tracking-tight text-transparent lg:text-3xl"
-                      style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                      {s.v}
-                    </div>
-                    <div className="mt-1.5 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                      {s.l}
-                    </div>
-                  </div>
-                ))}
-              </div>
             </Reveal>
 
-            <Reveal variant="scale" delay={150} className="lg:col-span-5">
-              <div className="relative">
+            <Reveal variant="scale" delay={150} className="lg:col-span-6 xl:col-span-7">
+              <div className="relative mx-auto max-w-2xl lg:max-w-none">
                 {/* Soft outer glow */}
-                <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-tr from-primary/15 via-transparent to-[#ff4b2b]/10 opacity-60 blur-2xl" />
-                {/* Corner accents */}
-                <div className="pointer-events-none absolute -left-2 -top-2 h-8 w-8 rounded-tl-[1.25rem] border-l-2 border-t-2 border-primary/50" />
-                <div className="pointer-events-none absolute -bottom-2 -right-2 h-8 w-8 rounded-br-[1.25rem] border-b-2 border-r-2 border-[#ff4b2b]/50" />
+                <div className="pointer-events-none absolute -inset-8 -z-10 rounded-2xl bg-gradient-to-tr from-primary/12 via-transparent to-[#ff4b2b]/8 opacity-70 blur-3xl" />
 
                 {/* Decorative floating badges */}
-                <div className="animate-float absolute -left-6 top-10 z-10 hidden rounded-2xl border border-foreground/10 bg-background/90 px-4 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.12)] backdrop-blur-md sm:block">
+                <div className="animate-float absolute -left-4 top-8 z-10 hidden rounded-2xl border border-foreground/10 bg-background/95 px-4 py-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.14)] backdrop-blur-md sm:block">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/25">
-                      <Shield className="h-4 w-4" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/25">
+                      <Shield className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="text-sm font-semibold text-foreground">Zero Trust</div>
@@ -171,13 +150,14 @@ function VisionPage() {
                     </div>
                   </div>
                 </div>
+
                 <div
-                  className="animate-float absolute -right-6 bottom-12 z-10 hidden rounded-2xl border border-foreground/10 bg-background/90 px-4 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.12)] backdrop-blur-md sm:block"
-                  style={{ animationDelay: "1.5s" }}
+                  className="animate-float absolute -right-4 bottom-10 z-10 hidden rounded-2xl border border-foreground/10 bg-background/95 px-4 py-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.14)] backdrop-blur-md sm:block"
+                  style={{ animationDelay: "1.4s" }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#ff4b2b]/10 text-[#ff4b2b] ring-1 ring-[#ff4b2b]/25">
-                      <BrainCircuit className="h-4 w-4" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff4b2b]/10 text-[#ff4b2b] ring-1 ring-[#ff4b2b]/25">
+                      <BrainCircuit className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="text-sm font-semibold text-foreground">AI-Ready</div>
@@ -188,22 +168,21 @@ function VisionPage() {
                   </div>
                 </div>
 
-                <div className="relative overflow-hidden rounded-[1.75rem] border border-foreground/10 bg-foreground/[0.02] shadow-[0_50px_120px_-40px_rgba(46,163,255,0.22)]">
+                <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] shadow-[0_60px_140px_-50px_rgba(46,163,255,0.22)]">
                   <img
                     src={visionHero}
                     alt="Secure Traces vision — luminous constellation of connected nodes"
                     width={1600}
                     height={1104}
-                    className="h-full w-full object-cover"
+                    className="h-auto max-h-[380px] w-full object-cover lg:max-h-[420px]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-background/40 via-transparent to-transparent" />
-                  <div className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-inset ring-foreground/5" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-background/35 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/5" />
                 </div>
               </div>
             </Reveal>
           </div>
         </div>
-
       </section>
 
       {/* Stats */}
@@ -240,12 +219,9 @@ function VisionPage() {
               <div className="lg:sticky lg:top-28">
                 <div className="relative">
                   {/* Ambient glow */}
-                  <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-[#ff4b2b]/15 blur-2xl" />
-                  {/* Corner brackets */}
-                  <div className="pointer-events-none absolute -left-3 -top-3 h-10 w-10 rounded-tl-[1.5rem] border-l-2 border-t-2 border-primary/70" />
-                  <div className="pointer-events-none absolute -bottom-3 -right-3 h-10 w-10 rounded-br-[1.5rem] border-b-2 border-r-2 border-[#ff4b2b]/70" />
+                  <div className="pointer-events-none absolute -inset-6 -z-10 rounded-2xl bg-gradient-to-br from-primary/20 via-transparent to-[#ff4b2b]/15 blur-2xl" />
 
-                  <div className="relative overflow-hidden rounded-[1.5rem] border border-hairline shadow-[0_40px_100px_-40px_rgba(0,0,0,0.35)]">
+                  <div className="relative overflow-hidden rounded-xl border border-hairline shadow-[0_40px_100px_-40px_rgba(0,0,0,0.35)]">
                     <img
                       src={visionMission}
                       alt="Secure Traces analysts collaborating in a security operations center"
@@ -487,7 +463,7 @@ function VisionPage() {
               },
             ].map((val, i) => (
               <Reveal key={val.title} delay={i * 80}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-hairline bg-background p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:bg-elevated hover:shadow-[0_20px_40px_-10px_rgba(46,163,255,0.15)] lg:p-10">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-background p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:bg-elevated hover:shadow-[0_20px_40px_-10px_rgba(46,163,255,0.15)] lg:p-10">
                   <div className="relative z-10">
                     <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-all duration-500 group-hover:bg-primary group-hover:text-primary-foreground group-hover:ring-primary">
                       <val.icon className="h-5 w-5" />

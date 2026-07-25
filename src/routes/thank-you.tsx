@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import { SITE_URL } from "../config/site";
 
 export const Route = createFileRoute("/thank-you")({
   head: () => ({
     meta: [
       { title: "Thank You | Secure Traces" },
       { name: "description", content: "Thank you for reaching out to Secure Traces. Our team will be in touch shortly." },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: "noindex, follow" },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/thank-you` }],
   }),
   component: ThankYouPage,
 });

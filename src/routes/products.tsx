@@ -24,13 +24,13 @@ export const Route = createFileRoute("/products")({
       { name: "description", content: "AI-driven code review, continuous attack surface management, and agentic AI SOC automation for the modern enterprise." },
       { property: "og:title", content: "Products | Secure Traces" },
       { property: "og:description", content: "AI-driven code review, continuous attack surface management, and agentic AI SOC automation for the modern enterprise." },
-      { property: "og:url", content: "https://securetraces.lovable.app/products" },
+      { property: "og:url", content: "https://securetraces.com/products" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Products | Secure Traces" },
       { name: "twitter:description", content: "AI-driven code review, attack surface management, and agentic AI SOC automation." },
     ],
-    links: [{ rel: "canonical", href: "https://securetraces.lovable.app/products" }],
+    links: [{ rel: "canonical", href: "https://securetraces.com/products" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -38,8 +38,8 @@ export const Route = createFileRoute("/products")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://securetraces.lovable.app/" },
-            { "@type": "ListItem", position: 2, name: "Products", item: "https://securetraces.lovable.app/products" },
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://securetraces.com/" },
+            { "@type": "ListItem", position: 2, name: "Products", item: "https://securetraces.com/products" },
           ],
         }),
       },
@@ -163,18 +163,18 @@ function ProductsPage() {
   return (
     <div className="overflow-hidden">
       {/* ============== HERO ============== */}
-      <section className="relative isolate bg-background pt-32 pb-16 lg:pt-40 lg:pb-20">
+      <section className="relative isolate flex min-h-[100svh] flex-col justify-center bg-background pt-24 pb-8 lg:pt-28 lg:pb-10">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-primary/10 blur-3xl animate-float" />
           <div className="absolute top-24 -right-24 h-[420px] w-[420px] rounded-full bg-accent/10 blur-3xl animate-float" style={{ animationDelay: "1.6s" }} />
         </div>
 
-        <div className="mx-auto max-w-[1480px] px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 border-b border-hairline pb-16 lg:grid-cols-12 lg:gap-16 lg:pb-20">
+        <div className="mx-auto w-full max-w-[1480px] px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 border-b border-hairline pb-8 lg:grid-cols-12 lg:gap-12 lg:pb-10">
             <div className="lg:col-span-8">
               <Reveal>
                 <div
-                  className="mb-6 text-[11px] uppercase tracking-[0.28em] text-accent"
+                  className="mb-4 text-[11px] uppercase tracking-[0.28em] text-accent"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   Products · Agentic Security Suite
@@ -182,7 +182,7 @@ function ProductsPage() {
               </Reveal>
               <Reveal delay={80}>
                 <h1
-                  className="text-5xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-[6rem]"
+                  className="text-4xl font-bold leading-[0.98] tracking-tight text-foreground sm:text-5xl lg:text-[4.5rem] xl:text-[5rem]"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
                   Enterprise-grade{" "}
@@ -190,44 +190,44 @@ function ProductsPage() {
                 </h1>
               </Reveal>
               <Reveal delay={180}>
-                <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">
                   Three focused products that reduce attack surface, harden code,
                   and put an agentic layer over the SIEM you already run — with
                   measurable operational impact.
                 </p>
               </Reveal>
               <Reveal delay={280}>
-                <div className="mt-10 flex flex-wrap items-center gap-4">
+                <div className="mt-6 flex flex-wrap items-center gap-4">
                   <Link
                     to="/contact"
-                    className="shimmer-on-hover inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-bright"
+                    className="shimmer-on-hover inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-bright lg:text-base"
                   >
                     Schedule a live demo
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
-                  <a href="#suite" className="link-underline text-sm font-medium text-foreground">
+                  <a href="#suite" className="link-underline text-sm font-medium text-foreground lg:text-base">
                     Explore the suite
                   </a>
                 </div>
               </Reveal>
             </div>
 
-            <div className="flex flex-col justify-end gap-8 lg:col-span-4">
+            <div className="flex flex-col justify-end gap-5 lg:col-span-4 lg:gap-6">
               {[
                 { k: "Efficiency Gain", v: "40–60", suffix: "%" },
                 { k: "Cost Reduction", v: "20–35", suffix: "%" },
                 { k: "SIEMs Integrated", v: "6", suffix: "+" },
               ].map((s, i) => (
                 <Reveal key={s.k} delay={140 + i * 80}>
-                  <div className="border-l border-hairline pl-6">
+                  <div className="border-l border-hairline pl-5">
                     <div
-                      className="mb-2 text-[11px] uppercase tracking-[0.24em] text-muted-foreground"
+                      className="mb-1.5 text-[11px] uppercase tracking-[0.24em] text-muted-foreground"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
                       {s.k}
                     </div>
                     <div
-                      className="text-4xl font-semibold tracking-tight text-foreground lg:text-5xl"
+                      className="text-3xl font-semibold tracking-tight text-foreground lg:text-4xl"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
                       {s.v}
@@ -241,7 +241,7 @@ function ProductsPage() {
 
           {/* Integrations strip */}
           <Reveal delay={120}>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-hairline py-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
               <div
                 className="flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-muted-foreground"
                 style={{ fontFamily: "var(--font-mono)" }}
@@ -252,7 +252,7 @@ function ProductsPage() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 {integrations.map((name, i) => (
                   <div key={name} className="flex items-center gap-6">
-                    <span className="text-sm font-medium text-foreground">{name}</span>
+                    <span className="text-base font-medium text-foreground">{name}</span>
                     {i < integrations.length - 1 && (
                       <span className="hidden h-1 w-1 rounded-full bg-hairline sm:inline-block" />
                     )}
@@ -290,15 +290,15 @@ function ProductsPage() {
               const Icon = p.icon;
               const reverse = i % 2 === 1;
               return (
-                <Reveal key={p.slug} delay={60}>
-                  <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                 <Reveal key={p.slug} delay={60}>
+                   <div id={p.slug} className="scroll-mt-28 grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
                     {/* Image */}
                     <div
-                      className={`img-zoom group relative overflow-hidden rounded-3xl border border-hairline aspect-[4/3] max-h-[420px] lg:col-span-6 ${reverse ? "lg:order-2 lg:col-start-7" : ""}`}
+                      className={`img-zoom group relative overflow-hidden rounded-2xl border border-hairline aspect-[4/3] max-h-[420px] lg:col-span-6 ${reverse ? "lg:order-2 lg:col-start-7" : ""}`}
                     >
                       <img
                         src={p.image}
-                        alt={p.name}
+                        alt={`${p.name} — ${p.category} product by Secure Traces`}
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
@@ -317,7 +317,7 @@ function ProductsPage() {
                     {/* Text */}
                     <div className={`flex flex-col justify-center lg:col-span-6 ${reverse ? "lg:order-1 lg:col-start-1" : "lg:col-start-7"}`}>
                       <div
-                        className="text-xs uppercase tracking-[0.2em] text-primary"
+                        className="text-sm uppercase tracking-[0.2em] text-primary"
                         style={{ fontFamily: "var(--font-mono)" }}
                       >
                         {p.short}
@@ -340,7 +340,7 @@ function ProductsPage() {
                         {p.features.map((f) => (
                           <li
                             key={f}
-                            className="flex items-start gap-3 rounded-xl border border-hairline bg-surface/50 px-4 py-3 text-sm text-foreground"
+                            className="flex items-start gap-3 rounded-xl border border-hairline bg-surface/50 px-4 py-3 text-base text-foreground"
                           >
                             <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
                             {f}
@@ -349,7 +349,7 @@ function ProductsPage() {
                       </ul>
                       <Link
                         to="/contact"
-                        className="link-underline mt-7 inline-flex items-center gap-2 text-sm font-medium text-foreground"
+                        className="link-underline mt-7 inline-flex items-center gap-2 text-base font-medium text-foreground"
                       >
                         Book a walkthrough
                         <ArrowUpRight className="h-4 w-4" />
@@ -391,7 +391,7 @@ function ProductsPage() {
                     >
                       {p.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                       {p.desc}
                     </p>
                     <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-primary transition-all duration-500 group-hover:w-full" />
@@ -422,7 +422,7 @@ function ProductsPage() {
               </p>
               <Link
                 to="/contact"
-                className="shimmer-on-hover mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-bright"
+                className="shimmer-on-hover mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-base font-medium text-primary-foreground transition-colors hover:bg-bright"
               >
                 Schedule a live demo
                 <ArrowUpRight className="h-4 w-4" />

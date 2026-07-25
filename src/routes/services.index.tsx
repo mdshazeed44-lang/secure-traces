@@ -15,7 +15,9 @@ import {
   Target,
   Layers,
   Activity,
+  Download,
 } from "lucide-react";
+import capabilityStatement from "@/assets/capability-statement.pdf";
 import svcOracle from "@/assets/svc-oracle.jpg";
 import svcCyber from "@/assets/svc-cyber.jpg";
 import svcAi from "@/assets/svc-ai.jpg";
@@ -32,13 +34,13 @@ export const Route = createFileRoute("/services/")({
       { name: "description", content: "Cybersecurity, AI solutions, Oracle cloud & ERP, OT SOC, healthcare-pharmacy, insurance (P&C), and workforce enablement." },
       { property: "og:title", content: "Services | Secure Traces" },
       { property: "og:description", content: "Cybersecurity, AI solutions, Oracle cloud & ERP, OT SOC, healthcare-pharmacy, insurance (P&C), and workforce enablement." },
-      { property: "og:url", content: "https://securetraces.lovable.app/services" },
+      { property: "og:url", content: "https://securetraces.com/services" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Enterprise Services | Secure Traces" },
       { name: "twitter:description", content: "Seven specialized enterprise practices: cybersecurity, AI, Oracle ERP, OT SOC, healthcare, insurance, and workforce enablement." },
     ],
-    links: [{ rel: "canonical", href: "https://securetraces.lovable.app/services" }],
+    links: [{ rel: "canonical", href: "https://securetraces.com/services" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -46,8 +48,8 @@ export const Route = createFileRoute("/services/")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://securetraces.lovable.app/" },
-            { "@type": "ListItem", position: 2, name: "Services", item: "https://securetraces.lovable.app/services" },
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://securetraces.com/" },
+            { "@type": "ListItem", position: 2, name: "Services", item: "https://securetraces.com/services" },
           ],
         }),
       },
@@ -220,6 +222,14 @@ function ServicesPage() {
                   <a href="#practices" className="link-underline text-sm font-medium text-foreground">
                     Explore the practices
                   </a>
+                  <a
+                    href={capabilityStatement}
+                    download="SecureTracesCapabilityStatement.pdf"
+                    className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface/60 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <Download className="h-4 w-4" />
+                    Capability Statement
+                  </a>
                 </div>
               </Reveal>
             </div>
@@ -309,7 +319,7 @@ function ServicesPage() {
                     <Link
                       to="/services/$slug"
                       params={{ slug: s.slug }}
-                      className={`img-zoom group relative block overflow-hidden rounded-3xl border border-hairline aspect-[4/3] max-h-[380px] lg:col-span-6 ${reverse ? "lg:order-2 lg:col-start-7" : ""}`}
+                      className={`img-zoom group relative block overflow-hidden rounded-2xl border border-hairline aspect-[4/3] max-h-[380px] lg:col-span-6 ${reverse ? "lg:order-2 lg:col-start-7" : ""}`}
                     >
                        <img
                         src={s.img}

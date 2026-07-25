@@ -42,11 +42,11 @@ export const partnerLogos: Logo[] = [
   {
     name: "CrowdStrike",
     node: (
-      <div className="flex items-center gap-2">
-        <svg viewBox="0 0 32 24" className="h-5 w-7 fill-current" aria-hidden="true">
+      <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+        <svg viewBox="0 0 32 24" className="h-4 w-5 shrink-0 fill-current sm:h-5 sm:w-7" aria-hidden="true">
           <path d="M2 12 Q14 22 30 6 Q20 14 12 12 Q6 11 2 12 Z" />
         </svg>
-        <span className={`${baseTextClass} text-xl font-bold uppercase tracking-wider`} style={{ fontFamily: "'Arial Narrow', Arial, sans-serif" }}>
+        <span className={`${baseTextClass} min-w-0 truncate text-sm font-bold uppercase tracking-tight sm:text-base sm:tracking-wider md:text-lg lg:text-xl`} style={{ fontFamily: "'Arial Narrow', Arial, sans-serif" }}>
           CrowdStrike
         </span>
       </div>

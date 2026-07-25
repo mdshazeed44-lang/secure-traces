@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SITE_URL } from "@/config/site";
 
 interface SitemapEntry {
   path: string;
@@ -11,7 +12,8 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const BASE_URL = "https://securetraces.lovable.app";
+        const BASE_URL = SITE_URL;
+        const LASTMOD = "2026-07-23";
         const serviceSlugs = [
           "oracle-cloud-erp",
           "cybersecurity",
@@ -28,27 +30,43 @@ export const Route = createFileRoute("/sitemap.xml")({
           "pitfalls-of-diy-soc-operations",
           "enhancing-cybersecurity-with-chatgpt",
         ];
+        const industrySlugs = [
+          "healthcare",
+          "insurance",
+          "financial-services",
+          "manufacturing",
+        ];
 
         const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/about", changefreq: "weekly", priority: "0.8" },
-          { path: "/services", changefreq: "weekly", priority: "0.8" },
+          { path: "/", lastmod: LASTMOD, changefreq: "weekly", priority: "1.0" },
+          { path: "/about", lastmod: LASTMOD, changefreq: "weekly", priority: "0.8" },
+          { path: "/services", lastmod: LASTMOD, changefreq: "weekly", priority: "0.8" },
           ...serviceSlugs.map((s) => ({
             path: `/services/${s}`,
+            lastmod: LASTMOD,
             changefreq: "monthly" as const,
             priority: "0.7",
           })),
-          { path: "/products", changefreq: "weekly", priority: "0.8" },
-          { path: "/vision", changefreq: "weekly", priority: "0.8" },
-          { path: "/blog", changefreq: "weekly", priority: "0.7" },
+          { path: "/products", lastmod: LASTMOD, changefreq: "weekly", priority: "0.8" },
+          ...industrySlugs.map((s) => ({
+            path: `/industries/${s}`,
+            lastmod: LASTMOD,
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
+          { path: "/vision", lastmod: LASTMOD, changefreq: "weekly", priority: "0.8" },
+          { path: "/blog", lastmod: LASTMOD, changefreq: "weekly", priority: "0.7" },
           ...postSlugs.map((s) => ({
             path: `/blog/${s}`,
+            lastmod: LASTMOD,
             changefreq: "monthly" as const,
             priority: "0.6",
           })),
-          { path: "/contact", changefreq: "weekly", priority: "0.9" },
-          { path: "/help-support", changefreq: "yearly", priority: "0.4" },
-          { path: "/terms-conditions", changefreq: "yearly", priority: "0.3" },
+          { path: "/contact", lastmod: LASTMOD, changefreq: "weekly", priority: "0.9" },
+          { path: "/help-support", lastmod: LASTMOD, changefreq: "yearly", priority: "0.4" },
+          { path: "/terms-conditions", lastmod: LASTMOD, changefreq: "yearly", priority: "0.3" },
+          { path: "/sitemap", lastmod: LASTMOD, changefreq: "monthly", priority: "0.3" },
+          { path: "/faq", lastmod: LASTMOD, changefreq: "monthly", priority: "0.7" },
         ];
 
         const urls = entries.map((e) =>

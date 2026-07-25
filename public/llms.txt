@@ -36,3 +36,13 @@ Secure Traces helps enterprises protect, modernize, and scale — combining AI-d
 
 - [Help & Support](/help-support): Contact channels and response times.
 - [Terms & Conditions](/terms-conditions): Site terms.
+- [Sitemap](/sitemap): Human-readable index of every page on the site.
+- [FAQ](/faq): Frequently asked questions across services, industries, and engagement.
+- [Full content index (llms-full.txt)](/llms-full.txt): Full plain-text content of every page on the site.
+
+## Industries
+
+- [Healthcare & Pharma](/industries/healthcare): HIPAA-aligned modernization for providers, payers, PBMs, and pharma.
+- [Insurance (P&C)](/industries/insurance): P&C core modernization, claims automation, and AI-driven underwriting.
+- [Financial Services](/industries/financial-services): Secure cloud, Oracle ERP, and AI for banks and capital markets.
+- [Manufacturing](/industries/manufacturing): OT security and connected-operations modernization.

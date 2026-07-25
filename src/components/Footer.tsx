@@ -1,8 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { Linkedin, Youtube, Twitter } from "lucide-react";
 import logoLight from "@/assets/logo.png";
+import capabilityPdf from "@/assets/capability-statement.pdf";
 
-const columns = [
+type FooterLink = {
+  label: string;
+  to: string;
+  params?: Record<string, string>;
+};
+type FooterColumn = { title: string; links: FooterLink[] };
+
+const columns: FooterColumn[] = [
   {
     title: "Company",
     links: [
@@ -17,20 +25,20 @@ const columns = [
     links: [
       { to: "/services", label: "Services" },
       { to: "/products", label: "Products" },
-      { to: "/services", label: "Cybersecurity" },
-      { to: "/services", label: "AI Governance" },
+      { to: "/services/$slug", params: { slug: "cybersecurity" }, label: "Cybersecurity" },
+      { to: "/services/$slug", params: { slug: "ai-solutions" }, label: "AI Governance" },
     ],
   },
   {
     title: "Industries",
     links: [
-      { to: "/services", label: "Healthcare" },
-      { to: "/services", label: "Insurance" },
-      { to: "/services", label: "Financial Services" },
-      { to: "/services", label: "Manufacturing" },
+      { to: "/industries/$slug", params: { slug: "healthcare" }, label: "Healthcare" },
+      { to: "/industries/$slug", params: { slug: "insurance" }, label: "Insurance" },
+      { to: "/industries/$slug", params: { slug: "financial-services" }, label: "Financial Services" },
+      { to: "/industries/$slug", params: { slug: "manufacturing" }, label: "Manufacturing" },
     ],
   },
-] as const;
+];
 
 const socials = [
   { href: "https://linkedin.com/company/secure-traces", icon: Linkedin, label: "LinkedIn" },
@@ -54,7 +62,7 @@ export function Footer() {
               Security-first technology that protects, modernizes, and scales
               enterprise environments.
             </p>
-            <div className="mt-8 space-y-1.5 text-sm text-white/60">
+            <div className="mt-8 space-y-1.5 text-base text-white/60">
               <p className="text-white/80">270 Prospect Pl, Alpharetta, GA 30005</p>
               <a
                 href="mailto:info@securetraces.com"
@@ -66,20 +74,28 @@ export function Footer() {
                 678-459-5255
               </a>
             </div>
+            <a
+              href={capabilityPdf}
+              download="SecureTracesCapabilityStatement.pdf"
+              className="mt-6 inline-block rounded-lg border border-white/20 px-4 py-2 text-base font-medium text-white/85 transition-colors hover:border-white/40 hover:text-white"
+            >
+              Capability Statement (PDF)
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7 lg:gap-8">
             {columns.map((col) => (
               <div key={col.title}>
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/40">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">
                   {col.title}
                 </h4>
                 <ul className="mt-5 space-y-3">
                   {col.links.map((l, i) => (
-                    <li key={`${l.to}-${i}`}>
+                    <li key={`${l.label}-${i}`}>
                       <Link
-                        to={l.to}
-                        className="text-sm text-white/75 transition-colors hover:text-white"
+                        to={l.to as string}
+                        params={l.params as never}
+                        className="text-base text-white/75 transition-colors hover:text-white"
                       >
                         {l.label}
                       </Link>
@@ -92,8 +108,13 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-6 text-xs text-white/45 md:flex-row">
-          <p>© {new Date().getFullYear()} Secure Traces Inc. All rights reserved.</p>
+        <div className="mt-16 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-6 text-sm text-white/45 md:flex-row">
+          <div className="flex flex-col gap-1 md:items-start">
+            <p>© {new Date().getFullYear()} Secure Traces Inc. All rights reserved.</p>
+            <p className="text-xs text-white/40">
+              ISO 9001 certified · ISO/IEC 20000-1:2018 certified · NMSDC certified Minority Business Enterprise
+            </p>
+          </div>
 
           <div className="flex items-center gap-4">
             {socials.map((s) => (
@@ -113,6 +134,12 @@ export function Footer() {
           <div className="flex items-center gap-6">
             <Link to="/terms-conditions" className="transition-colors hover:text-white">
               Terms
+            </Link>
+            <Link to="/faq" className="transition-colors hover:text-white">
+              FAQ
+            </Link>
+            <Link to="/sitemap" className="transition-colors hover:text-white">
+              Sitemap
             </Link>
             <Link to="/help-support" className="transition-colors hover:text-white">
               Support

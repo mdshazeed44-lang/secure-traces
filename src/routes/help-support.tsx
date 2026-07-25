@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, Mail, LifeBuoy, ShieldCheck, Clock, ArrowRight } from "lucide-react";
 import { Reveal } from "../components/Reveal";
+import { SITE_URL } from "../config/site";
 
 export const Route = createFileRoute("/help-support")({
   head: () => ({
@@ -9,7 +10,11 @@ export const Route = createFileRoute("/help-support")({
       { name: "description", content: "Get responsive, security-first support from Secure Traces. Call 678-459-5255 or email info@securetraces.com." },
       { property: "og:title", content: "Help & Support | Secure Traces" },
       { property: "og:description", content: "Get responsive, security-first support from Secure Traces." },
+      { property: "og:url", content: `${SITE_URL}/help-support` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/help-support` }],
   }),
   component: HelpSupportPage,
 });

@@ -17,21 +17,38 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "An innovative cybersecurity team delivering secure, scalable enterprise technology. Meet our leadership." },
       { property: "og:title", content: "About Us | Secure Traces" },
       { property: "og:description", content: "An innovative cybersecurity team delivering secure, scalable enterprise technology." },
-      { property: "og:url", content: "https://securetraces.lovable.app/about" },
+      { property: "og:url", content: "https://securetraces.com/about" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About Us | Secure Traces" },
       { name: "twitter:description", content: "An innovative cybersecurity team delivering secure, scalable enterprise technology." },
     ],
-    links: [{ rel: "canonical", href: "https://securetraces.lovable.app/about" }],
+    links: [{ rel: "canonical", href: "https://securetraces.com/about" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          url: "https://securetraces.lovable.app/about",
-          mainEntity: { "@type": "Organization", name: "Secure Traces", url: "https://securetraces.lovable.app" },
+          url: "https://securetraces.com/about",
+          mainEntity: { "@type": "Organization", name: "Secure Traces", url: "https://securetraces.com" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": team.map((m) => ({
+            "@type": "Person",
+            name: m.name,
+            jobTitle: m.role,
+            worksFor: {
+              "@type": "Organization",
+              name: "Secure Traces",
+              url: "https://securetraces.com",
+            },
+            url: "https://securetraces.com/about",
+          })),
         }),
       },
     ],
@@ -40,11 +57,36 @@ export const Route = createFileRoute("/about")({
 });
 
 const team = [
-  { name: "Natraj Subramaniam", role: "CEO", img: natraj },
-  { name: "Jonathan Oomrigar", role: "COO", img: jonathan },
-  { name: "Thirumalai Srinivasan", role: "Partner — Insurance Evangelist", img: thirumalai },
-  { name: "Prabakaran Chandran", role: "Chief Technology Officer", img: prabakaran },
-  { name: "Natarajan Ramanathan", role: "Director, Technology Strategy & Innovation", img: natarajan },
+  {
+    name: "Natraj Subramaniam",
+    role: "Founder & CEO",
+    img: natraj,
+    bio: "Three decades leading enterprise cybersecurity, cloud, and IT modernization. Former security and architecture leader at Verint and GE. Sets the direction for SOC, AI governance, and cyber-risk strategy at Secure Traces.",
+  },
+  {
+    name: "Jonathan Oomrigar",
+    role: "Chief Operating Officer",
+    img: jonathan,
+    bio: "Operations leader responsible for delivery, client success, and the day-to-day operating rhythm of Secure Traces. Focused on scaling managed services without compromising response quality or engagement outcomes.",
+  },
+  {
+    name: "Thirumalai Srinivasan",
+    role: "Partner — Insurance Evangelist",
+    img: thirumalai,
+    bio: "Insurance industry veteran advising P&C and life carriers on modernization, claims automation, and regulatory compliance. Leads the Secure Traces insurance practice and partner strategy across North America.",
+  },
+  {
+    name: "Prabakaran Chandran",
+    role: "Chief Technology Officer",
+    img: prabakaran,
+    bio: "Sets the technical vision across cloud, cybersecurity, and AI engineering. Owns platform architecture, engineering standards, and applied research that turn emerging technology into production-ready client outcomes.",
+  },
+  {
+    name: "Natarajan Ramanathan",
+    role: "Director, Technology Strategy & Innovation",
+    img: natarajan,
+    bio: "Leads technology strategy and innovation across Secure Traces' service lines, translating emerging cloud, AI, and security capabilities into repeatable, measurable client outcomes.",
+  },
 ];
 
 const testimonials = [
@@ -156,14 +198,14 @@ function AboutPage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     to="/contact"
-                    className="group inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/20"
+                    className="group inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-base font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/20"
                   >
                     Work with our team
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                   <Link
                     to="/services"
-                    className="inline-flex items-center gap-2 rounded-full border border-hairline bg-background px-7 py-3.5 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
+                    className="inline-flex items-center gap-2 rounded-full border border-hairline bg-background px-7 py-3.5 text-base font-semibold text-foreground transition hover:border-primary/40 hover:text-primary"
                   >
                     Explore Services
                   </Link>
@@ -171,7 +213,7 @@ function AboutPage() {
               </Reveal>
 
               <Reveal delay={320}>
-                <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+                <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                     ISO 9001 · 20000 certified
@@ -188,11 +230,7 @@ function AboutPage() {
             <div className="relative lg:col-span-5">
               <Reveal delay={140}>
                 <div className="relative">
-                  {/* Decorative corner frames */}
-                  <div className="pointer-events-none absolute -left-4 -top-4 h-24 w-24 border-l-2 border-t-2 border-primary/20" />
-                  <div className="pointer-events-none absolute -right-4 -bottom-4 h-24 w-24 border-b-2 border-r-2 border-accent/20" />
-
-                  <div className="group relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-foreground/5">
+                  <div className="group relative overflow-hidden rounded-2xl shadow-2xl">
                     <img
                       src={aboutHero}
                       alt="Secure Traces team collaborating"
@@ -200,7 +238,7 @@ function AboutPage() {
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                      <p className="text-sm font-medium leading-relaxed opacity-90">
+                      <p className="text-base font-medium leading-relaxed opacity-90">
                         Deep expertise. <span className="text-primary">Real-world defense.</span>
                       </p>
                       <div className="mt-3 inline-flex items-center gap-2 border-b border-white/25 pb-1 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors hover:text-primary">
@@ -216,7 +254,7 @@ function AboutPage() {
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold leading-none text-foreground">ISO 9001 · 20000</div>
+                      <div className="text-sm font-bold leading-none text-foreground">ISO 9001 · 20000</div>
                       <div className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">Certified Processes</div>
                     </div>
                   </div>
@@ -230,7 +268,7 @@ function AboutPage() {
                       <Award className="h-5 w-5" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold leading-none text-foreground">NMSDC · QRO</div>
+                      <div className="text-sm font-bold leading-none text-foreground">NMSDC · QRO</div>
                       <div className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">Accredited Partner</div>
                     </div>
                   </div>
@@ -245,7 +283,7 @@ function AboutPage() {
               {[...Array(2)].map((_, k) => (
                 <div key={k} className="flex shrink-0 items-center gap-8 pr-8">
                   {["Cybersecurity", "AI Governance", "Cloud Modernization", "Oracle Fusion", "Threat Hunting", "SOC 24×7", "Zero Trust", "Vulnerability Mgmt"].map((t) => (
-                    <span key={t + k} className="inline-flex items-center gap-3 text-sm font-semibold tracking-tight text-foreground/70 lg:text-base" style={{ fontFamily: "var(--font-heading)" }}>
+                    <span key={t + k} className="inline-flex items-center gap-3 text-base font-semibold tracking-tight text-foreground/70 lg:text-base" style={{ fontFamily: "var(--font-heading)" }}>
                       {t}
                       <span className="h-1 w-1 rounded-full bg-primary" />
                     </span>
@@ -266,7 +304,7 @@ function AboutPage() {
                 <div className="absolute inset-0 origin-bottom scale-y-0 bg-gradient-to-t from-primary/5 to-transparent transition-transform duration-500 group-hover:scale-y-100" />
                 <div className="relative">
                   <div className="text-5xl font-semibold text-foreground lg:text-6xl" style={{ fontFamily: "var(--font-heading)" }}>{s.v}</div>
-                  <div className="mt-3 text-sm text-muted-foreground">{s.l}</div>
+                  <div className="mt-3 text-base text-muted-foreground">{s.l}</div>
                 </div>
               </div>
             </Reveal>
@@ -289,9 +327,9 @@ function AboutPage() {
                 <span className="text-primary">Trusted by enterprises.</span>
               </h2>
             </Reveal>
-            <div className="grid gap-8 lg:col-span-8 lg:grid-cols-2">
-              <Reveal delay={120}>
-                <div className="group relative overflow-hidden rounded-2xl border border-hairline bg-surface p-8 transition hover:-translate-y-1 hover:shadow-xl">
+            <div className="grid gap-8 lg:col-span-8 lg:grid-cols-2 lg:items-stretch">
+              <Reveal delay={120} className="h-full">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-surface p-8 transition hover:-translate-y-1 hover:shadow-xl">
                   <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-primary/10 transition-transform duration-500 group-hover:scale-150" />
                   <span className="text-base font-semibold tracking-[0.18em] text-primary" style={{ fontFamily: "var(--font-mono)" }}>CHAPTER 01</span>
                   <p className="relative mt-4 text-base leading-relaxed text-foreground">
@@ -303,8 +341,8 @@ function AboutPage() {
                   </p>
                 </div>
               </Reveal>
-              <Reveal delay={220}>
-                <div className="group relative overflow-hidden rounded-2xl border border-hairline bg-surface p-8 transition hover:-translate-y-1 hover:shadow-xl">
+              <Reveal delay={220} className="h-full">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-surface p-8 transition hover:-translate-y-1 hover:shadow-xl">
                   <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent/10 transition-transform duration-500 group-hover:scale-150" />
                   <span className="text-base font-semibold tracking-[0.18em] text-primary" style={{ fontFamily: "var(--font-mono)" }}>CHAPTER 02</span>
                   <p className="relative mt-4 text-base leading-relaxed text-muted-foreground">
@@ -352,7 +390,7 @@ function AboutPage() {
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {["Cybersecurity", "Cloud", "Oracle", "Enterprise IT", "AI Governance"].map((t) => (
-                    <span key={t} className="rounded-full border border-hairline bg-background px-5 py-2 text-sm font-medium text-foreground">{t}</span>
+                    <span key={t} className="rounded-full border border-hairline bg-background px-5 py-2 text-base font-medium text-foreground">{t}</span>
                   ))}
                 </div>
               </div>
@@ -398,7 +436,7 @@ function AboutPage() {
                   >
                     {item.title}
                   </h3>
-                  <p className="relative mt-3 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                  <p className="relative mt-3 text-base leading-relaxed text-muted-foreground">{item.desc}</p>
                   <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-primary to-bright transition-all duration-500 group-hover:w-full" />
                 </div>
               </Reveal>
@@ -413,11 +451,11 @@ function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <Reveal className="lg:col-span-5 lg:sticky lg:top-32">
               <div className="relative">
-                <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/10 blur-2xl" />
+                <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/10 blur-2xl" />
                 <img
                   src={securityCenter}
                   alt="Security operations center"
-                  className="relative w-full rounded-3xl object-cover shadow-2xl"
+                  className="relative w-full rounded-2xl object-cover shadow-2xl"
                 />
               </div>
               <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2">
@@ -523,12 +561,12 @@ function AboutPage() {
                   <div className="relative aspect-[4/5] overflow-hidden bg-elevated">
                     <img
                       src={member.img}
-                      alt={member.name}
+                      alt={`Portrait of ${member.name}, ${member.role} at Secure Traces`}
                       className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/0 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                     <div className="absolute bottom-4 left-4 right-4 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">
                         <span className="h-1.5 w-1.5 rounded-full bg-white" />
                         Leadership
                       </span>
@@ -541,7 +579,10 @@ function AboutPage() {
                     >
                       {member.name}
                     </h3>
-                    <p className="mt-1 text-sm text-primary">{member.role}</p>
+                    <p className="mt-1 text-base text-primary">{member.role}</p>
+                    <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                      {member.bio}
+                    </p>
                   </div>
                 </div>
               </Reveal>
@@ -576,8 +617,8 @@ function AboutPage() {
                     "{t.quote}"
                   </blockquote>
                   <figcaption className="relative mt-6 border-t border-hairline pt-5">
-                    <p className="text-sm font-semibold text-foreground">{t.author}</p>
-                    <p className="text-xs text-muted-foreground">{t.company}</p>
+                    <p className="text-base font-semibold text-foreground">{t.author}</p>
+                    <p className="text-sm text-muted-foreground">{t.company}</p>
                   </figcaption>
                   <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-primary to-bright transition-all duration-500 group-hover:w-full" />
                 </figure>
@@ -587,7 +628,53 @@ function AboutPage() {
         </div>
       </section>
 
+      <AboutCerts />
+
       <CTABand />
     </div>
+  );
+}
+
+import { FAQSection as _AboutFAQ } from "../components/FAQSection";
+import { faqPageGroups as _faqPageGroups } from "@/data/faqs";
+
+function AboutCerts() {
+  const aboutItems = _faqPageGroups[0].items;
+  return (
+    <>
+      <section className="border-t border-hairline bg-background py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+          <p className="section-marker">Certifications & accreditations</p>
+          <h2
+            className="mt-3 text-2xl font-semibold tracking-tight text-foreground lg:text-3xl"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
+            Independently accredited and audited.
+          </h2>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              "ISO 9001 certified — quality management",
+              "ISO/IEC 20000-1:2018 certified — IT service management",
+              "NMSDC certified Minority Business Enterprise (MBE)",
+              "NIST CSF & NIST 800-53 aligned engagements",
+              "HIPAA & HITRUST-aligned healthcare delivery",
+              "IEC 62443 aligned OT security programs",
+            ].map((c) => (
+              <li
+                key={c}
+                className="rounded-2xl border border-hairline bg-surface/60 p-5 text-base leading-relaxed text-foreground"
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <_AboutFAQ
+        items={aboutItems}
+        heading="About Secure Traces — FAQs"
+        intro="What clients most often ask before engaging."
+      />
+    </>
   );
 }
