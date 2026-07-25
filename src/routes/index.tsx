@@ -10,10 +10,10 @@ import solutionsImg from "../assets/solutions.jpg";
 import blog1 from "../assets/blog-1.jpg";
 import blog2 from "../assets/blog-2.jpg";
 import blog3 from "../assets/blog-3.jpg";
-import certIso9001 from "../assets/cert-iso9001.jpg.asset.json";
-import certIso20000 from "../assets/cert-iso20000.jpg.asset.json";
-import certNmsdc from "../assets/cert-nmsdc.jpg.asset.json";
-import certQro from "../assets/cert-qro.jpg.asset.json";
+import certIso9001 from "../assets/cert-iso9001.jpg";
+import certIso20000 from "../assets/cert-iso20000.jpg";
+import certNmsdc from "../assets/cert-nmsdc.jpg";
+import certQro from "../assets/cert-qro.jpg";
 import svcOracle from "../assets/svc-oracle.jpg";
 import svcCyber from "../assets/svc-cyber.jpg";
 import svcAi from "../assets/svc-ai.jpg";
@@ -1292,10 +1292,10 @@ function HomePage() {
           </Reveal>
           <Reveal stagger className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
             {[
-              { name: "ISO 9001", img: certIso9001.url },
-              { name: "ISO/IEC 20000", img: certIso20000.url },
-              { name: "NMSDC Certified", img: certNmsdc.url },
-              { name: "ISO/IEC 20000-1:2018", img: certQro.url },
+              { name: "ISO 9001", img: certIso9001 },
+              { name: "ISO/IEC 20000", img: certIso20000 },
+              { name: "NMSDC Certified", img: certNmsdc },
+              { name: "ISO/IEC 20000-1:2018", img: certQro },
             ].map((cert) => (
               <div
                 key={cert.name}

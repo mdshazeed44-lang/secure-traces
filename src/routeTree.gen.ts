@@ -9,133 +9,61 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WhyHealthcareIsTheBiggestTargetForCyberAttacksRouteImport } from './routes/why-healthcare-is-the-biggest-target-for-cyber-attacks'
-import { Route as WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRouteImport } from './routes/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
-import { Route as VulnerabilityAssessmentRouteImport } from './routes/vulnerability-assessment'
-import { Route as VisionRouteImport } from './routes/vision'
-import { Route as ThankYouRouteImport } from './routes/thank-you'
-import { Route as TermsConditionsRouteImport } from './routes/terms-conditions'
-import { Route as SocOperationsAndThreatDetectionRouteImport } from './routes/soc-operations-and-threat-detection'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SecurityAssessmentsRouteImport } from './routes/security-assessments'
-import { Route as PropertyAndCasualtyPcItSolutionsRouteImport } from './routes/property-and-casualty-pc-it-solutions'
-import { Route as ProductsRouteImport } from './routes/products'
-import { Route as OracleFusionAndFinanceSolutionsRouteImport } from './routes/oracle-fusion-and-finance-solutions'
-import { Route as InsuranceSoftwareDevelopmentRouteImport } from './routes/insurance-software-development'
-import { Route as HowVulnerabilityManagementCanPreventCostlyCyberAttacksRouteImport } from './routes/how-vulnerability-management-can-prevent-costly-cyber-attacks'
-import { Route as HowHackersBreakInCommonAttackMethodsExplainedRouteImport } from './routes/how-hackers-break-in-common-attack-methods-explained'
-import { Route as HelpSupportRouteImport } from './routes/help-support'
-import { Route as ContactUsRouteImport } from './routes/contact-us'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRouteImport } from './routes/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
-import { Route as AlApplicationDevelopmentRouteImport } from './routes/al-application-development'
-import { Route as AiGovernanceRouteImport } from './routes/ai-governance'
-import { Route as AboutUsRouteImport } from './routes/about-us'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AiGovernanceRouteImport } from './routes/ai-governance'
+import { Route as AlApplicationDevelopmentRouteImport } from './routes/al-application-development'
+import { Route as BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRouteImport } from './routes/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as HelpSupportRouteImport } from './routes/help-support'
+import { Route as HowHackersBreakInCommonAttackMethodsExplainedRouteImport } from './routes/how-hackers-break-in-common-attack-methods-explained'
+import { Route as HowVulnerabilityManagementCanPreventCostlyCyberAttacksRouteImport } from './routes/how-vulnerability-management-can-prevent-costly-cyber-attacks'
+import { Route as InsuranceSoftwareDevelopmentRouteImport } from './routes/insurance-software-development'
+import { Route as OracleFusionAndFinanceSolutionsRouteImport } from './routes/oracle-fusion-and-finance-solutions'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as PropertyAndCasualtyPcItSolutionsRouteImport } from './routes/property-and-casualty-pc-it-solutions'
+import { Route as SecurityAssessmentsRouteImport } from './routes/security-assessments'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SocOperationsAndThreatDetectionRouteImport } from './routes/soc-operations-and-threat-detection'
+import { Route as TermsConditionsRouteImport } from './routes/terms-conditions'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as VisionRouteImport } from './routes/vision'
+import { Route as VulnerabilityAssessmentRouteImport } from './routes/vulnerability-assessment'
+import { Route as WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRouteImport } from './routes/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
+import { Route as WhyHealthcareIsTheBiggestTargetForCyberAttacksRouteImport } from './routes/why-healthcare-is-the-biggest-target-for-cyber-attacks'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
-const WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute =
-  WhyHealthcareIsTheBiggestTargetForCyberAttacksRouteImport.update({
-    id: '/why-healthcare-is-the-biggest-target-for-cyber-attacks',
-    path: '/why-healthcare-is-the-biggest-target-for-cyber-attacks',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiGovernanceRoute = AiGovernanceRouteImport.update({
+  id: '/ai-governance',
+  path: '/ai-governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlApplicationDevelopmentRoute =
+  AlApplicationDevelopmentRouteImport.update({
+    id: '/al-application-development',
+    path: '/al-application-development',
     getParentRoute: () => rootRouteImport,
   } as any)
-const WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRoute =
-  WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRouteImport.update({
-    id: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era',
-    path: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const VulnerabilityAssessmentRoute = VulnerabilityAssessmentRouteImport.update({
-  id: '/vulnerability-assessment',
-  path: '/vulnerability-assessment',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VisionRoute = VisionRouteImport.update({
-  id: '/vision',
-  path: '/vision',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ThankYouRoute = ThankYouRouteImport.update({
-  id: '/thank-you',
-  path: '/thank-you',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsConditionsRoute = TermsConditionsRouteImport.update({
-  id: '/terms-conditions',
-  path: '/terms-conditions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SocOperationsAndThreatDetectionRoute =
-  SocOperationsAndThreatDetectionRouteImport.update({
-    id: '/soc-operations-and-threat-detection',
-    path: '/soc-operations-and-threat-detection',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SecurityAssessmentsRoute = SecurityAssessmentsRouteImport.update({
-  id: '/security-assessments',
-  path: '/security-assessments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PropertyAndCasualtyPcItSolutionsRoute =
-  PropertyAndCasualtyPcItSolutionsRouteImport.update({
-    id: '/property-and-casualty-pc-it-solutions',
-    path: '/property-and-casualty-pc-it-solutions',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OracleFusionAndFinanceSolutionsRoute =
-  OracleFusionAndFinanceSolutionsRouteImport.update({
-    id: '/oracle-fusion-and-finance-solutions',
-    path: '/oracle-fusion-and-finance-solutions',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const InsuranceSoftwareDevelopmentRoute =
-  InsuranceSoftwareDevelopmentRouteImport.update({
-    id: '/insurance-software-development',
-    path: '/insurance-software-development',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute =
-  HowVulnerabilityManagementCanPreventCostlyCyberAttacksRouteImport.update({
-    id: '/how-vulnerability-management-can-prevent-costly-cyber-attacks',
-    path: '/how-vulnerability-management-can-prevent-costly-cyber-attacks',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HowHackersBreakInCommonAttackMethodsExplainedRoute =
-  HowHackersBreakInCommonAttackMethodsExplainedRouteImport.update({
-    id: '/how-hackers-break-in-common-attack-methods-explained',
-    path: '/how-hackers-break-in-common-attack-methods-explained',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HelpSupportRoute = HelpSupportRouteImport.update({
-  id: '/help-support',
-  path: '/help-support',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactUsRoute = ContactUsRouteImport.update({
-  id: '/contact-us',
-  path: '/contact-us',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRoute =
   BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRouteImport.update(
     {
@@ -144,30 +72,112 @@ const BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprises
       getParentRoute: () => rootRouteImport,
     } as any,
   )
-const AlApplicationDevelopmentRoute =
-  AlApplicationDevelopmentRouteImport.update({
-    id: '/al-application-development',
-    path: '/al-application-development',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpSupportRoute = HelpSupportRouteImport.update({
+  id: '/help-support',
+  path: '/help-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowHackersBreakInCommonAttackMethodsExplainedRoute =
+  HowHackersBreakInCommonAttackMethodsExplainedRouteImport.update({
+    id: '/how-hackers-break-in-common-attack-methods-explained',
+    path: '/how-hackers-break-in-common-attack-methods-explained',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AiGovernanceRoute = AiGovernanceRouteImport.update({
-  id: '/ai-governance',
-  path: '/ai-governance',
+const HowVulnerabilityManagementCanPreventCostlyCyberAttacksRoute =
+  HowVulnerabilityManagementCanPreventCostlyCyberAttacksRouteImport.update({
+    id: '/how-vulnerability-management-can-prevent-costly-cyber-attacks',
+    path: '/how-vulnerability-management-can-prevent-costly-cyber-attacks',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsuranceSoftwareDevelopmentRoute =
+  InsuranceSoftwareDevelopmentRouteImport.update({
+    id: '/insurance-software-development',
+    path: '/insurance-software-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OracleFusionAndFinanceSolutionsRoute =
+  OracleFusionAndFinanceSolutionsRouteImport.update({
+    id: '/oracle-fusion-and-finance-solutions',
+    path: '/oracle-fusion-and-finance-solutions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutUsRoute = AboutUsRouteImport.update({
-  id: '/about-us',
-  path: '/about-us',
+const PropertyAndCasualtyPcItSolutionsRoute =
+  PropertyAndCasualtyPcItSolutionsRouteImport.update({
+    id: '/property-and-casualty-pc-it-solutions',
+    path: '/property-and-casualty-pc-it-solutions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SecurityAssessmentsRoute = SecurityAssessmentsRouteImport.update({
+  id: '/security-assessments',
+  path: '/security-assessments',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const SocOperationsAndThreatDetectionRoute =
+  SocOperationsAndThreatDetectionRouteImport.update({
+    id: '/soc-operations-and-threat-detection',
+    path: '/soc-operations-and-threat-detection',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TermsConditionsRoute = TermsConditionsRouteImport.update({
+  id: '/terms-conditions',
+  path: '/terms-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisionRoute = VisionRouteImport.update({
+  id: '/vision',
+  path: '/vision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VulnerabilityAssessmentRoute = VulnerabilityAssessmentRouteImport.update({
+  id: '/vulnerability-assessment',
+  path: '/vulnerability-assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRoute =
+  WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRouteImport.update({
+    id: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era',
+    path: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhyHealthcareIsTheBiggestTargetForCyberAttacksRoute =
+  WhyHealthcareIsTheBiggestTargetForCyberAttacksRouteImport.update({
+    id: '/why-healthcare-is-the-biggest-target-for-cyber-attacks',
+    path: '/why-healthcare-is-the-biggest-target-for-cyber-attacks',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -175,19 +185,9 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -408,158 +408,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/why-healthcare-is-the-biggest-target-for-cyber-attacks': {
-      id: '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
-      path: '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
-      fullPath: '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
-      preLoaderRoute: typeof WhyHealthcareIsTheBiggestTargetForCyberAttacksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era': {
-      id: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
-      path: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
-      fullPath: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
-      preLoaderRoute: typeof WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vulnerability-assessment': {
-      id: '/vulnerability-assessment'
-      path: '/vulnerability-assessment'
-      fullPath: '/vulnerability-assessment'
-      preLoaderRoute: typeof VulnerabilityAssessmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vision': {
-      id: '/vision'
-      path: '/vision'
-      fullPath: '/vision'
-      preLoaderRoute: typeof VisionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/thank-you': {
-      id: '/thank-you'
-      path: '/thank-you'
-      fullPath: '/thank-you'
-      preLoaderRoute: typeof ThankYouRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms-conditions': {
-      id: '/terms-conditions'
-      path: '/terms-conditions'
-      fullPath: '/terms-conditions'
-      preLoaderRoute: typeof TermsConditionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/soc-operations-and-threat-detection': {
-      id: '/soc-operations-and-threat-detection'
-      path: '/soc-operations-and-threat-detection'
-      fullPath: '/soc-operations-and-threat-detection'
-      preLoaderRoute: typeof SocOperationsAndThreatDetectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/security-assessments': {
-      id: '/security-assessments'
-      path: '/security-assessments'
-      fullPath: '/security-assessments'
-      preLoaderRoute: typeof SecurityAssessmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-and-casualty-pc-it-solutions': {
-      id: '/property-and-casualty-pc-it-solutions'
-      path: '/property-and-casualty-pc-it-solutions'
-      fullPath: '/property-and-casualty-pc-it-solutions'
-      preLoaderRoute: typeof PropertyAndCasualtyPcItSolutionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oracle-fusion-and-finance-solutions': {
-      id: '/oracle-fusion-and-finance-solutions'
-      path: '/oracle-fusion-and-finance-solutions'
-      fullPath: '/oracle-fusion-and-finance-solutions'
-      preLoaderRoute: typeof OracleFusionAndFinanceSolutionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/insurance-software-development': {
-      id: '/insurance-software-development'
-      path: '/insurance-software-development'
-      fullPath: '/insurance-software-development'
-      preLoaderRoute: typeof InsuranceSoftwareDevelopmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-vulnerability-management-can-prevent-costly-cyber-attacks': {
-      id: '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
-      path: '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
-      fullPath: '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
-      preLoaderRoute: typeof HowVulnerabilityManagementCanPreventCostlyCyberAttacksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-hackers-break-in-common-attack-methods-explained': {
-      id: '/how-hackers-break-in-common-attack-methods-explained'
-      path: '/how-hackers-break-in-common-attack-methods-explained'
-      fullPath: '/how-hackers-break-in-common-attack-methods-explained'
-      preLoaderRoute: typeof HowHackersBreakInCommonAttackMethodsExplainedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/help-support': {
-      id: '/help-support'
-      path: '/help-support'
-      fullPath: '/help-support'
-      preLoaderRoute: typeof HelpSupportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact-us': {
-      id: '/contact-us'
-      path: '/contact-us'
-      fullPath: '/contact-us'
-      preLoaderRoute: typeof ContactUsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises': {
-      id: '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
-      path: '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
-      fullPath: '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
-      preLoaderRoute: typeof BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/al-application-development': {
-      id: '/al-application-development'
-      path: '/al-application-development'
-      fullPath: '/al-application-development'
-      preLoaderRoute: typeof AlApplicationDevelopmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-governance': {
-      id: '/ai-governance'
-      path: '/ai-governance'
-      fullPath: '/ai-governance'
-      preLoaderRoute: typeof AiGovernanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about-us': {
-      id: '/about-us'
-      path: '/about-us'
-      fullPath: '/about-us'
-      preLoaderRoute: typeof AboutUsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -569,18 +422,158 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/': {
-      id: '/services/'
-      path: '/services'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
+    '/ai-governance': {
+      id: '/ai-governance'
+      path: '/ai-governance'
+      fullPath: '/ai-governance'
+      preLoaderRoute: typeof AiGovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/al-application-development': {
+      id: '/al-application-development'
+      path: '/al-application-development'
+      fullPath: '/al-application-development'
+      preLoaderRoute: typeof AlApplicationDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises': {
+      id: '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
+      path: '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
+      fullPath: '/building-a-security-operations-center-best-practices-for-small-and-medium-enterprises'
+      preLoaderRoute: typeof BuildingASecurityOperationsCenterBestPracticesForSmallAndMediumEnterprisesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help-support': {
+      id: '/help-support'
+      path: '/help-support'
+      fullPath: '/help-support'
+      preLoaderRoute: typeof HelpSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-hackers-break-in-common-attack-methods-explained': {
+      id: '/how-hackers-break-in-common-attack-methods-explained'
+      path: '/how-hackers-break-in-common-attack-methods-explained'
+      fullPath: '/how-hackers-break-in-common-attack-methods-explained'
+      preLoaderRoute: typeof HowHackersBreakInCommonAttackMethodsExplainedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-vulnerability-management-can-prevent-costly-cyber-attacks': {
+      id: '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
+      path: '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
+      fullPath: '/how-vulnerability-management-can-prevent-costly-cyber-attacks'
+      preLoaderRoute: typeof HowVulnerabilityManagementCanPreventCostlyCyberAttacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insurance-software-development': {
+      id: '/insurance-software-development'
+      path: '/insurance-software-development'
+      fullPath: '/insurance-software-development'
+      preLoaderRoute: typeof InsuranceSoftwareDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oracle-fusion-and-finance-solutions': {
+      id: '/oracle-fusion-and-finance-solutions'
+      path: '/oracle-fusion-and-finance-solutions'
+      fullPath: '/oracle-fusion-and-finance-solutions'
+      preLoaderRoute: typeof OracleFusionAndFinanceSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property-and-casualty-pc-it-solutions': {
+      id: '/property-and-casualty-pc-it-solutions'
+      path: '/property-and-casualty-pc-it-solutions'
+      fullPath: '/property-and-casualty-pc-it-solutions'
+      preLoaderRoute: typeof PropertyAndCasualtyPcItSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security-assessments': {
+      id: '/security-assessments'
+      path: '/security-assessments'
+      fullPath: '/security-assessments'
+      preLoaderRoute: typeof SecurityAssessmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/soc-operations-and-threat-detection': {
+      id: '/soc-operations-and-threat-detection'
+      path: '/soc-operations-and-threat-detection'
+      fullPath: '/soc-operations-and-threat-detection'
+      preLoaderRoute: typeof SocOperationsAndThreatDetectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-conditions': {
+      id: '/terms-conditions'
+      path: '/terms-conditions'
+      fullPath: '/terms-conditions'
+      preLoaderRoute: typeof TermsConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vision': {
+      id: '/vision'
+      path: '/vision'
+      fullPath: '/vision'
+      preLoaderRoute: typeof VisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vulnerability-assessment': {
+      id: '/vulnerability-assessment'
+      path: '/vulnerability-assessment'
+      fullPath: '/vulnerability-assessment'
+      preLoaderRoute: typeof VulnerabilityAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era': {
+      id: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
+      path: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
+      fullPath: '/what-is-an-mcp-gateway-and-why-getting-it-right-defines-the-ai-era'
+      preLoaderRoute: typeof WhatIsAnMcpGatewayAndWhyGettingItRightDefinesTheAiEraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-healthcare-is-the-biggest-target-for-cyber-attacks': {
+      id: '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
+      path: '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
+      fullPath: '/why-healthcare-is-the-biggest-target-for-cyber-attacks'
+      preLoaderRoute: typeof WhyHealthcareIsTheBiggestTargetForCyberAttacksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -590,18 +583,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/$slug': {
-      id: '/services/$slug'
-      path: '/services/$slug'
-      fullPath: '/services/$slug'
-      preLoaderRoute: typeof ServicesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -645,3 +645,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

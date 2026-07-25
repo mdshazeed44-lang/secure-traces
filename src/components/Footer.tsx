@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Linkedin, Youtube, Twitter } from "lucide-react";
-import logoLight from "@/assets/logo.png.asset.json";
+import logoLight from "@/assets/logo.png";
 
 const columns = [
   {
@@ -46,7 +46,7 @@ export function Footer() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <img
-              src={logoLight.url}
+              src={logoLight}
               alt="Secure Traces"
               className="h-10 w-auto brightness-0 invert"
             />

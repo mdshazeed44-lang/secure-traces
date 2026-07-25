@@ -4,10 +4,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Shield, Lightbulb, Globe2, Compass, Layers, BrainCircuit, Check, Award } from "lucide-react";
 import { CTABand } from "../components/CTABand";
 import { Reveal } from "../components/Reveal";
-import visionHeroAsset from "../assets/vision-premium.jpg.asset.json";
-import visionMissionAsset from "../assets/vision-mission-new.jpg.asset.json";
-const visionMission = visionMissionAsset.url;
-const visionHero = visionHeroAsset.url;
+import visionHeroAsset from "../assets/vision-premium.jpg";
+import visionMissionAsset from "../assets/vision-mission-new.jpg";
+const visionMission = visionMissionAsset;
+const visionHero = visionHeroAsset;
 
 export const Route = createFileRoute("/vision")({
   head: () => ({

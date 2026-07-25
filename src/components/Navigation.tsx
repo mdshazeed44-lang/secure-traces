@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, Sun, Moon } from "lucide-react";
-import logoDark from "@/assets/logo-dark-text.png.asset.json";
-import logoLight from "@/assets/logo.png.asset.json";
-import capabilityPdf from "@/assets/capability-statement.pdf.asset.json";
+import logoDark from "@/assets/logo-dark-text.png";
+import logoLight from "@/assets/logo.png";
+import capabilityPdf from "@/assets/capability-statement.pdf";
 import { useTheme } from "./ThemeProvider";
 
 const navLinks = [
@@ -45,8 +45,8 @@ export function Navigation() {
 
   // Over transparent hero: dark theme needs the light-text logo, light theme needs the dark-text logo
   const logoSrc = isTransparent
-    ? isLightHero ? logoDark.url : logoLight.url
-    : theme === "dark" ? logoLight.url : logoDark.url;
+    ? isLightHero ? logoDark : logoLight
+    : theme === "dark" ? logoLight : logoDark;
 
   const ThemeToggle = (
     <button
@@ -106,7 +106,7 @@ export function Navigation() {
           <div className="hidden items-center gap-4 lg:flex">
             {ThemeToggle}
             <a
-              href={capabilityPdf.url}
+              href={capabilityPdf}
               download="SecureTracesCapabilityStatement.pdf"
               className={`px-4 py-2 text-sm font-medium transition-colors ${
                 isTransparent
@@ -135,7 +135,7 @@ export function Navigation() {
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] bg-background flex flex-col">
           <div className="flex items-center justify-between px-6 py-4">
-            <img src={theme === "dark" ? logoLight.url : logoDark.url} alt="Secure Traces" className="h-10 w-auto" />
+            <img src={theme === "dark" ? logoLight : logoDark} alt="Secure Traces" className="h-10 w-auto" />
             <button onClick={() => setMobileOpen(false)} aria-label="Close menu">
               <X className="h-6 w-6" />
             </button>
@@ -153,7 +153,7 @@ export function Navigation() {
               </Link>
             ))}
             <a
-              href={capabilityPdf.url}
+              href={capabilityPdf}
               download="SecureTracesCapabilityStatement.pdf"
               className="mt-4 bg-primary px-4 py-3 text-center text-lg font-medium text-primary-foreground"
             >
